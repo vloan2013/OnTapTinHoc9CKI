@@ -1,0 +1,2967 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="vitals">
+  <title>Ôn Tập Tin Học THCS — Tin Học 9 Học Kì I</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals adapted with blue + green + white) */
+      --background: #ffffff;
+      --surface-container-low: #f3f7fc;
+      --surface-container: #e6effa;
+      --surface-container-high: #d7e5f6;
+
+      /* Text */
+      --on-surface: #162433;
+      --on-surface-variant: #445668;
+
+      /* Rules */
+      --outline: #798fa6;
+      --outline-variant: #d5e0ec;
+
+      /* Accents */
+      --primary: #0b6bcb;
+      --on-primary: #ffffff;
+      --primary-container: #e6f1fc;
+      --on-primary-container: #07478a;
+      --secondary: #155c32;
+      --tertiary: #218348;
+      --tertiary-container: #e8f5ed;
+      --error: #c62828;
+      --error-container: #fdecec;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0b6bcb;
+      --data-2: #218348;
+      --data-3: #b86a00;
+      --data-4: #5659a8;
+      --data-context: #b8c6d4;
+
+      /* Fonts */
+      --font-headline: 'Be Vietnam Pro', sans-serif;
+      --font-body: 'Be Vietnam Pro', sans-serif;
+      --font-label: 'Be Vietnam Pro', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(22 36 51 / 0.05), 0 6px 16px rgb(22 36 51 / 0.06);
+
+      /* Shared tokens */
+      --positive: var(--tertiary);
+      --warning: #b86a00;
+      --warning-container: #fef4e6;
+      --focus: var(--primary);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.025rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header / Hero */
+    .hero-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .hero-lede {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      max-width: 62ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .hero-visual {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .hero-svg-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-quick-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+
+    .btn-ghost {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+
+    .btn-success {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-success:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+
+    .btn-danger-outline {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-container);
+    }
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Status cards */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .status-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .status-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.5rem;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .status-caption {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+    .status-caption.ok { color: var(--secondary); font-weight: 600; }
+
+    /* Progress bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation tabs & timer bar */
+    .nav-toolbar {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: var(--rounded) var(--rounded) 0 0;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: color var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .nav-tab[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab[aria-selected="true"] .tab-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .timer-cluster {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .select-control {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .timer-readout {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .timer-readout.urgent {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 3px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--secondary);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Main panels */
+    .panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .section-sub {
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+
+    /* Topic cards grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .topic-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .topic-card:hover { box-shadow: var(--card-lift); }
+    .topic-card h3 {
+      margin: 0 0 var(--space-xs) 0;
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .topic-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+    .topic-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.85rem;
+    }
+
+    /* Workspace split: question canvas + palette */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .quiz-controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 38px;
+      padding: 6px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-pill:hover { background: var(--surface-container-low); color: var(--on-surface); }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Switch toggle for auto-advance */
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+    .toggle-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--outline);
+    }
+    .toggle-btn[aria-pressed="true"] .toggle-dot {
+      background: var(--tertiary);
+    }
+
+    /* Question card */
+    .question-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .q-number-badge {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+    }
+
+    .q-stem {
+      font-size: 1.075rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .option-btn.selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .option-btn.correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .option-btn.incorrect {
+      background: var(--error-container);
+      border-color: var(--error);
+      box-shadow: inset 0 0 0 1px var(--error);
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .option-btn.selected .option-key {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .option-btn.correct .option-key {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .option-btn.incorrect .option-key {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Part II True/False sub-statements */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .tf-row {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .tf-row.correct {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+    }
+    .tf-row.incorrect {
+      background: var(--error-container);
+      border-color: var(--error);
+    }
+    .tf-text {
+      font-size: 0.965rem;
+      line-height: 1.5;
+    }
+    .tf-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .tf-choice {
+      min-height: 44px;
+      min-width: 78px;
+      padding: 6px 14px;
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .tf-choice:hover:not(:disabled) {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .tf-choice.selected-true {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .tf-choice.selected-false {
+      background: var(--on-surface);
+      border-color: var(--on-surface);
+      color: var(--background);
+    }
+
+    /* Explanation callout */
+    .callout {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.92rem;
+    }
+    .callout.ok {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--secondary);
+    }
+    .callout.alert {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--error);
+    }
+    .callout.warn {
+      border-left-color: var(--warning);
+      background: var(--warning-container);
+      color: var(--on-surface);
+    }
+
+    /* Nav footer inside question */
+    .q-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Palette sidebar */
+    .palette-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+      gap: 6px;
+      margin: var(--space-md) 0;
+    }
+    .palette-item {
+      min-height: 40px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .palette-item:hover { background: var(--surface-container-low); }
+    .palette-item.current {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .palette-item.answered {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .palette-item.partial {
+      background: var(--warning-container);
+      border-color: var(--warning);
+      color: var(--on-surface);
+    }
+    .palette-item.correct {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .palette-item.incorrect {
+      background: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .palette-item.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--warning);
+    }
+
+    .legend-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Part III Essay */
+    .essay-card {
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      background: var(--background);
+      margin-bottom: var(--space-md);
+    }
+    .essay-card.done {
+      border-left-color: var(--tertiary);
+    }
+    .essay-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-md);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      line-height: 1.55;
+      resize: vertical;
+      margin-top: var(--space-xs);
+    }
+    .essay-textarea:focus {
+      border-color: var(--primary);
+    }
+    .essay-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .essay-guide {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Results Table & Weak Topic Bars */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .data-table th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: middle;
+    }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+
+    .celebrate-banner {
+      background: var(--tertiary-container);
+      border: 1px solid var(--tertiary);
+      border-left: 5px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      animation: riseIn var(--dur-long) var(--ease-out);
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .source-footer {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      padding: var(--space-md) 0 var(--space-xl) 0;
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile breakpoint */
+    @media (max-width: 880px) {
+      .hero-panel { grid-template-columns: 1fr; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-layout { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .summary-strip { grid-template-columns: 1fr; }
+      .tf-row { grid-template-columns: 1fr; }
+      .tf-actions { justify-content: flex-start; }
+      .nav-toolbar { padding: var(--space-sm); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <main class="page-grid">
+
+      <!-- HERO / INTRO -->
+      <section class="hero-panel" aria-labelledby="main-title">
+        <div>
+          <span class="kicker">
+            <i data-lucide="cpu" aria-hidden="true" style="width:15px;height:15px;"></i>
+            ÔN TẬP TIN HỌC THCS · LỚP 9
+          </span>
+          <h1 id="main-title" class="hero-title">Ôn Tập Kiểm Tra Cuối Kì I — Môn Tin Học 9</h1>
+          <p class="hero-lede">
+            Hệ thống luyện tập tương tác bám sát 100% Đề cương ôn tập Học kì I (SGK Kết nối tri thức với cuộc sống, Bài 1 đến Bài 9, năm học 2026–2027). Chọn từng phần để tự học hoặc bật đồng hồ làm bài kiểm tra tổng hợp.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="switchView('part1')">
+              <i data-lucide="play-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Bắt đầu ôn Phần I (30 câu)
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="switchView('part2')">
+              <i data-lucide="check-square" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Làm Phần II: Đúng/Sai (12 câu)
+            </button>
+            <button type="button" class="btn btn-ghost" onclick="switchView('part3')">
+              <i data-lucide="file-text" aria-hidden="true" style="width:18px;height:18px;"></i>
+              Phần III: Tự luận (6 câu)
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-visual" aria-label="Sơ đồ cấu trúc đề cương">
+          <div class="hero-svg-wrap">
+            <svg width="320" height="148" viewBox="0 0 320 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="8" y="10" width="96" height="58" rx="10" fill="var(--background)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="56" y="34" text-anchor="middle" fill="var(--primary)" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="14">PHẦN I</text>
+              <text x="56" y="54" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11">30 câu A/B/C/D</text>
+
+              <rect x="114" y="10" width="96" height="58" rx="10" fill="var(--background)" stroke="var(--tertiary)" stroke-width="2"/>
+              <text x="162" y="34" text-anchor="middle" fill="var(--tertiary)" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="14">PHẦN II</text>
+              <text x="162" y="54" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11">12 câu · 48 ý Đ/S</text>
+
+              <rect x="220" y="10" width="92" height="58" rx="10" fill="var(--background)" stroke="var(--data-4)" stroke-width="2"/>
+              <text x="266" y="34" text-anchor="middle" fill="var(--data-4)" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="14">PHẦN III</text>
+              <text x="266" y="54" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Be Vietnam Pro, sans-serif" font-weight="600" font-size="11">6 câu tự luận</text>
+
+              <line x1="56" y1="68" x2="56" y2="88" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="162" y1="68" x2="162" y2="88" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="266" y1="68" x2="266" y2="88" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="56" y1="88" x2="266" y2="88" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="162" y1="88" x2="162" y2="100" stroke="var(--primary)" stroke-width="2"/>
+
+              <rect x="34" y="100" width="256" height="40" rx="20" fill="var(--primary)"/>
+              <text x="162" y="125" text-anchor="middle" fill="var(--on-primary)" font-family="Be Vietnam Pro, sans-serif" font-weight="700" font-size="12">Tự động chấm điểm &amp; phân tích chủ đề</text>
+            </svg>
+          </div>
+          <div class="hero-quick-meta">
+            <span>Phạm vi: <strong>Bài 1 – Bài 9</strong></span>
+            <span>Tổng cộng: <strong>48 câu hỏi</strong></span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- LIVE PROGRESS STRIP -->
+      <section class="summary-strip" aria-label="Tiến độ học tập hiện tại">
+        <div class="status-card" id="card-overall" data-status="info">
+          <span class="status-label">Tiến độ hoàn thành</span>
+          <span class="status-value" id="stat-overall-pct">0%</span>
+          <span class="status-caption" id="stat-overall-desc">0 / 48 câu đã trả lời</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="overall-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="status-card" id="card-part1" data-status="info">
+          <span class="status-label">Phần I · Nhiều lựa chọn</span>
+          <span class="status-value" id="stat-p1-val">0 / 30</span>
+          <span class="status-caption" id="stat-p1-desc">Chưa nộp bài</span>
+        </div>
+
+        <div class="status-card" id="card-part2" data-status="info">
+          <span class="status-label">Phần II · Đúng / Sai</span>
+          <span class="status-value" id="stat-p2-val">0 / 48 ý</span>
+          <span class="status-caption" id="stat-p2-desc">0 / 12 câu đủ ý</span>
+        </div>
+
+        <div class="status-card" id="card-part3" data-status="info">
+          <span class="status-label">Phần III · Tự luận</span>
+          <span class="status-value" id="stat-p3-val">0 / 6</span>
+          <span class="status-caption" id="stat-p3-desc">Đã lưu câu trả lời</span>
+        </div>
+      </section>
+
+      <!-- NAVIGATION & TIMER BAR -->
+      <nav class="nav-toolbar" aria-label="Điều hướng các phần ôn tập">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" class="nav-tab" role="tab" id="tab-home" aria-selected="true" onclick="switchView('home')">
+            <i data-lucide="layout-grid" aria-hidden="true" style="width:17px;height:17px;"></i>
+            Tổng quan &amp; Chủ đề
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-part1" aria-selected="false" onclick="switchView('part1')">
+            Phần I: Trắc nghiệm
+            <span class="tab-badge" id="badge-p1">0/30</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-part2" aria-selected="false" onclick="switchView('part2')">
+            Phần II: Đúng/Sai
+            <span class="tab-badge" id="badge-p2">0/12</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-part3" aria-selected="false" onclick="switchView('part3')">
+            Phần III: Tự luận
+            <span class="tab-badge" id="badge-p3">0/6</span>
+          </button>
+          <button type="button" class="nav-tab" role="tab" id="tab-results" aria-selected="false" onclick="switchView('results')">
+            <i data-lucide="bar-chart-3" aria-hidden="true" style="width:17px;height:17px;"></i>
+            Kết quả &amp; Đánh giá
+          </button>
+        </div>
+
+        <div class="timer-cluster">
+          <div class="field-group">
+            <label class="field-label" for="timer-preset">Đồng hồ làm bài</label>
+            <select id="timer-preset" class="select-control" onchange="handleTimerPresetChange(this.value)">
+              <option value="0">Tự học (Không giới hạn)</option>
+              <option value="900">Thi nhanh (15 phút)</option>
+              <option value="1800">Kiểm tra (30 phút)</option>
+              <option value="2700">Thi thử chuẩn (45 phút)</option>
+            </select>
+          </div>
+          <div class="timer-readout" id="timer-display" aria-live="polite">
+            <i data-lucide="clock" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="timer-text">--:--</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="btn-submit-all" onclick="submitAllExam()">
+            Nộp bài &amp; Chấm điểm
+          </button>
+        </div>
+      </nav>
+
+      <!-- VIEW 1: HOME / OVERVIEW & TOPICS -->
+      <section id="view-home" class="panel">
+        <h2 class="section-heading">Hướng dẫn ôn tập &amp; 5 Chủ đề kiến thức (Bài 1 – Bài 9)</h2>
+        <p class="section-sub">
+          Chọn một chủ đề bên dưới để luyện tập tập trung, hoặc làm lần lượt từng phần. Tiến độ và câu trả lời của em được tự động lưu lại trong suốt quá trình học.
+        </p>
+
+        <div class="callout" style="margin-bottom: var(--space-lg); margin-top: 0;">
+          <strong>Mẹo làm bài hiệu quả:</strong>
+          Ở <strong>Phần I</strong>, hệ thống bật sẵn chế độ <em>Tự động chuyển câu</em> sau khi em chọn đáp án (có thể bật/tắt tùy ý). Ở <strong>Phần II</strong>, mỗi câu gồm 4 ý a, b, c, d — em cần chọn Đúng hoặc Sai cho từng ý riêng biệt. Sau khi nộp bài, mục <strong>Kết quả &amp; Đánh giá</strong> sẽ thống kê chi tiết những chủ đề em cần ôn thêm.
+        </div>
+
+        <div class="card-grid" id="topics-grid"></div>
+      </section>
+
+      <!-- VIEW 2: PART I (30 MULTIPLE CHOICE) -->
+      <section id="view-part1" class="panel hidden">
+        <div class="quiz-controls-bar">
+          <div>
+            <h2 class="section-heading">Phần I. Trắc nghiệm nhiều lựa chọn (30 câu)</h2>
+            <p class="section-sub" style="margin-bottom:0;">Chọn một phương án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi.</p>
+          </div>
+          <button type="button" class="toggle-btn" id="btn-auto-advance" aria-pressed="true" onclick="toggleAutoAdvance()">
+            <span class="toggle-dot" aria-hidden="true"></span>
+            <span>Tự động chuyển câu: <strong id="auto-advance-label">Bật</strong></span>
+          </button>
+        </div>
+
+        <div class="filter-pills" id="p1-topic-filters" style="margin-bottom: var(--space-md);"></div>
+
+        <div class="quiz-layout">
+          <div id="p1-question-stage"></div>
+
+          <aside class="palette-card" aria-label="Bảng câu hỏi Phần I">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Danh sách câu hỏi</strong>
+              <span class="chip" data-status="info" id="p1-palette-count">0 / 30 đã làm</span>
+            </div>
+            <div class="palette-grid" id="p1-palette-grid"></div>
+            <div class="legend-list">
+              <span><span class="legend-dot" style="background:var(--primary-container);border:1px solid var(--primary);"></span>Đã chọn</span>
+              <span><span class="legend-dot" style="background:var(--background);border:1px solid var(--outline-variant);"></span>Chưa làm</span>
+              <span><span class="legend-dot" style="background:var(--warning);"></span>Xem lại</span>
+              <span><span class="legend-dot" style="background:var(--tertiary);"></span>Đúng</span>
+              <span><span class="legend-dot" style="background:var(--error);"></span>Sai</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);">
+              <button type="button" class="btn btn-primary" id="btn-submit-p1" onclick="submitPart1()">
+                Nộp Phần I &amp; Xem đáp án
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="switchView('part2')">
+                Chuyển sang Phần II (Đúng/Sai)
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PART II (12 TRUE/FALSE QUESTIONS, 48 STATEMENTS) -->
+      <section id="view-part2" class="panel hidden">
+        <div class="quiz-controls-bar">
+          <div>
+            <h2 class="section-heading">Phần II. Trắc nghiệm Đúng / Sai (12 câu · 48 ý)</h2>
+            <p class="section-sub" style="margin-bottom:0;">Xác định từng ý a), b), c), d) trong mỗi câu là Đúng (Đ) hay Sai (S).</p>
+          </div>
+          <span class="chip" data-status="info" id="p2-progress-chip">0 / 48 ý đã chọn</span>
+        </div>
+
+        <div class="filter-pills" id="p2-topic-filters" style="margin-bottom: var(--space-md);"></div>
+
+        <div class="quiz-layout">
+          <div id="p2-question-stage"></div>
+
+          <aside class="palette-card" aria-label="Bảng câu hỏi Phần II">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Danh sách câu Đúng/Sai</strong>
+              <span class="chip" data-status="info" id="p2-palette-count">0 / 12 đủ ý</span>
+            </div>
+            <div class="palette-grid" id="p2-palette-grid"></div>
+            <div class="legend-list">
+              <span><span class="legend-dot" style="background:var(--primary-container);border:1px solid var(--primary);"></span>Đủ 4 ý</span>
+              <span><span class="legend-dot" style="background:var(--warning-container);border:1px solid var(--warning);"></span>Làm dở</span>
+              <span><span class="legend-dot" style="background:var(--tertiary);"></span>Đúng 4/4</span>
+              <span><span class="legend-dot" style="background:var(--error);"></span>Có ý sai</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-sm);margin-top:var(--space-md);">
+              <button type="button" class="btn btn-primary" id="btn-submit-p2" onclick="submitPart2()">
+                Nộp Phần II &amp; Xem đáp án
+              </button>
+              <button type="button" class="btn btn-ghost" onclick="switchView('part3')">
+                Chuyển sang Phần III (Tự luận)
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- VIEW 4: PART III (6 ESSAY QUESTIONS) -->
+      <section id="view-part3" class="panel hidden">
+        <div class="quiz-controls-bar">
+          <div>
+            <h2 class="section-heading">Phần III. Tự luận (6 câu)</h2>
+            <p class="section-sub" style="margin-bottom:0;">
+              Nhập câu trả lời của em vào khung bên dưới, nhấn Lưu và mở gợi ý đáp án theo đề cương để tự đối chiếu. (Phần tự luận không tự động chấm Đúng/Sai).
+            </p>
+          </div>
+          <span class="chip" data-status="info" id="p3-progress-chip">0 / 6 câu đã lưu</span>
+        </div>
+
+        <div id="p3-list"></div>
+      </section>
+
+      <!-- VIEW 5: RESULTS & ANALYTICS -->
+      <section id="view-results" class="panel hidden">
+        <div id="results-content"></div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="source-footer">
+        <span>
+          <strong>Nguồn nội dung:</strong> Biên soạn 100% theo Đề cương ôn tập tổng hợp kiểm tra cuối kỳ I môn Tin học 9 (SGK Kết nối tri thức với cuộc sống, Bài 1–Bài 9, Năm học 2026–2027).
+        </span>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);align-items:center;">
+          <button type="button" class="btn btn-ghost" onclick="exportSummary()">
+            <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Tải kết quả (.txt)
+          </button>
+          <button type="button" class="btn btn-danger-outline" id="btn-reset-all" onclick="resetAllProgress(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+            Làm lại từ đầu
+          </button>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU ĐỀ CƯƠNG CHÍNH XÁC 100% (KHÔNG THÊM BỚT NGOÀI ĐỀ CƯƠNG)
+    // =========================================================================
+    const TOPICS = [
+      {
+        id: `t1`,
+        code: `Bài 1–2`,
+        name: `Thông tin, Công nghệ số & Đánh giá thông tin`,
+        desc: `Bộ xử lí thông tin, thế mạnh máy tính, tác động của công nghệ số và 4 tiêu chí chất lượng thông tin (Tính mới, Tính chính xác, Tính đầy đủ, Tính sử dụng được).`,
+        icon: `globe`
+      },
+      {
+        id: `t2`,
+        code: `Bài 3`,
+        name: `Đạo đức, Pháp luật & Bản quyền số`,
+        desc: `Tôn trọng bản quyền, trích dẫn nguồn, tuân thủ quy định pháp luật và bảo vệ thông tin riêng tư trên Internet.`,
+        icon: `shield-check`
+      },
+      {
+        id: `t3`,
+        code: `Bài 4–5`,
+        name: `Phần mềm mô phỏng khám phá tri thức`,
+        desc: `PhET, Yenka, mô phỏng pha màu RGB/CMYK, mạch điện, con lắc đơn; thay đổi tham số và thử nghiệm an toàn, tiết kiệm.`,
+        icon: `atom`
+      },
+      {
+        id: `t4`,
+        code: `Bài 6–7`,
+        name: `Sơ đồ tư duy & Trình bày thông tin`,
+        desc: `Chủ đề trung tâm, đính kèm tệp/ảnh/video/trang tính vào nhánh, bài trình chiếu hợp tác và biểu đồ cột, biểu đồ đường.`,
+        icon: `network`
+      },
+      {
+        id: `t5`,
+        code: `Bài 8–9`,
+        name: `Bảng tính điện tử & Xác thực dữ liệu`,
+        desc: `Dự án thu chi quỹ lớp, hàm SUM, sắp xếp/lọc và công cụ Data Validation (Whole number, Between, List, Input Message, Error Alert).`,
+        icon: `table`
+      }
+    ];
+
+    const PART1_QUESTIONS = [
+      {
+        id: 1, topic: `t1`,
+        stem: `Khi hai nguồn đưa thông tin khác nhau, em nên làm gì?`,
+        options: [
+          `Chọn nguồn có nhiều lượt thích.`,
+          `Đối chiếu với nguồn chính thống, đáng tin cậy.`,
+          `Chia sẻ ngay.`,
+          `Chọn nguồn xuất hiện đầu tiên.`
+        ],
+        answer: 1,
+        explain: `Khi gặp hai nguồn thông tin khác nhau, cần đối chiếu với nguồn chính thống, đáng tin cậy.`
+      },
+      {
+        id: 2, topic: `t2`,
+        stem: `Hành vi nào thể hiện tôn trọng bản quyền?`,
+        options: [
+          `Xóa tên tác giả.`,
+          `Sao chép và nhận là của mình.`,
+          `Ghi rõ nguồn và tuân thủ điều kiện sử dụng.`,
+          `Chia sẻ mọi tài liệu không cần xin phép.`
+        ],
+        answer: 2,
+        explain: `Tôn trọng bản quyền là ghi rõ nguồn và tuân thủ điều kiện sử dụng của tác giả.`
+      },
+      {
+        id: 3, topic: `t1`,
+        stem: `Khi nhận được tin chưa kiểm chứng, em nên làm gì?`,
+        options: [
+          `Kiểm tra nguồn trước khi chia sẻ.`,
+          `Chuyển ngay cho cả lớp.`,
+          `Thêm nội dung gây chú ý.`,
+          `Tin ngay nếu có nhiều lượt xem.`
+        ],
+        answer: 0,
+        explain: `Cần kiểm tra nguồn tin trước khi chia sẻ thông tin chưa được kiểm chứng.`
+      },
+      {
+        id: 4, topic: `t2`,
+        stem: `Hành vi nào sau đây là phù hợp với quy định của pháp luật khi sử dụng dịch vụ Internet?`,
+        options: [
+          `Chia sẻ thông tin chưa được kiểm chứng gây hoang mang dư luận.`,
+          `Tự ý đăng tải hình ảnh riêng tư của người khác khi chưa được phép.`,
+          `Sao chép toàn bộ bài viết của tác giả khác và ghi tên mình.`,
+          `Tôn trọng bản quyền và trích dẫn rõ nguồn khi sử dụng thông tin trên mạng.`
+        ],
+        answer: 3,
+        explain: `Pháp luật yêu cầu tôn trọng bản quyền, trích dẫn rõ nguồn và không xâm phạm quyền riêng tư hay phát tán tin sai sự thật.`
+      },
+      {
+        id: 5, topic: `t3`,
+        stem: `Phần mềm nào sau đây là ví dụ về phần mềm mô phỏng giúp khám phá tri thức?`,
+        options: [
+          `Phần mềm mô phỏng thí nghiệm Vật lí PhET (Interactive Simulations).`,
+          `Phần mềm soạn thảo văn bản Microsoft Word.`,
+          `Phần mềm trình duyệt web Google Chrome.`,
+          `Phần mềm quản lí tệp File Explorer.`
+        ],
+        answer: 0,
+        explain: `PhET (Interactive Simulations) là phần mềm mô phỏng thí nghiệm khoa học giúp khám phá tri thức.`
+      },
+      {
+        id: 6, topic: `t3`,
+        stem: `Ưu điểm nổi bật của việc sử dụng phần mềm mô phỏng thế giới thực trên máy tính là gì?`,
+        options: [
+          `Thay thế hoàn toàn việc học lý thuyết trên lớp.`,
+          `Giúp con người quan sát, thực hiện các thí nghiệm khó, nguy hiểm hoặc tốn kém một cách an toàn.`,
+          `Luôn đảm bảo không cần đến máy tính khi thực hành.`,
+          `Chỉ sử dụng được cho môn Tin học.`
+        ],
+        answer: 1,
+        explain: `Phần mềm mô phỏng giúp quan sát và thực hiện các thí nghiệm khó, nguy hiểm hoặc tốn kém một cách an toàn.`
+      },
+      {
+        id: 7, topic: `t3`,
+        stem: `Khi khai thác phần mềm mô phỏng pha màu (RGB/CMYK), học sinh có thể thu nhận được kiến thức nào sau đây?`,
+        options: [
+          `Cách tính diện tích các hình khối không gian.`,
+          `Cách phối hợp các màu cơ bản để tạo ra nhiều sắc màu khác nhau.`,
+          `Cách lập công thức tính tổng trong bảng tính.`,
+          `Cách định dạng văn bản hành chính.`
+        ],
+        answer: 1,
+        explain: `Mô phỏng pha màu RGB/CMYK giúp hiểu cách phối hợp các màu cơ bản để tạo ra nhiều sắc màu khác nhau.`
+      },
+      {
+        id: 8, topic: `t3`,
+        stem: `Khi sử dụng phần mềm mô phỏng mạch điện, nếu thay đổi giá trị điện trở và quan sát độ sáng của bóng đèn thay đổi theo, học sinh đang thu nhận kiến thức gì?`,
+        options: [
+          `Mối liên hệ giữa điện trở, cường độ dòng điện và độ sáng của bóng đèn.`,
+          `Lịch sử phát minh ra bóng đèn sợi đốt.`,
+          `Cách sửa chữa các thiết bị điện gia dụng bị hỏng.`,
+          `Quy trình sản xuất dây dẫn điện công nghiệp.`
+        ],
+        answer: 0,
+        explain: `Thay đổi điện trở và quan sát độ sáng giúp rút ra mối liên hệ giữa điện trở, cường độ dòng điện và độ sáng của bóng đèn.`
+      },
+      {
+        id: 9, topic: `t4`,
+        stem: `Trong sơ đồ tư duy tạo bằng phần mềm (như MindManager, XMind, FreeMind...), người dùng có thể đính kèm những loại dữ liệu nào vào các nhánh?`,
+        options: [
+          `Chỉ có thể nhập văn bản thuần túy.`,
+          `Chỉ có thể đính kèm hình ảnh tĩnh.`,
+          `Văn bản, hình ảnh, video, liên kết trang web và tệp trang tính.`,
+          `Chỉ có thể đính kèm tệp âm thanh.`
+        ],
+        answer: 2,
+        explain: `Phần mềm sơ đồ tư duy cho phép đính kèm văn bản, hình ảnh, video, liên kết trang web và tệp trang tính.`
+      },
+      {
+        id: 10, topic: `t4`,
+        stem: `Việc đính kèm tệp trang tính hoặc video vào một nút trong sơ đồ tư duy có tác dụng gì?`,
+        options: [
+          `Giúp sơ đồ tư duy trở nên rối mắt và khó theo dõi hơn.`,
+          `Mở rộng thông tin chi tiết, minh họa trực quan cho ý tưởng chính mà vẫn giữ sơ đồ gọn gàng.`,
+          `Làm giảm dung lượng ổ cứng của máy tính.`,
+          `Tự động chuyển sơ đồ tư duy thành bài kiểm tra trắc nghiệm.`
+        ],
+        answer: 1,
+        explain: `Đính kèm tệp trang tính hoặc video giúp mở rộng thông tin chi tiết, minh họa trực quan mà sơ đồ vẫn gọn gàng.`
+      },
+      {
+        id: 11, topic: `t4`,
+        stem: `Khi trình bày báo cáo về sự gia tăng dân số qua các năm, loại minh họa nào là hợp lí và trực quan nhất?`,
+        options: [
+          `Một đoạn văn bản dài chỉ toàn số liệu.`,
+          `Biểu đồ cột hoặc biểu đồ đường thể hiện số liệu qua các năm.`,
+          `Một bài hát về quê hương đất nước.`,
+          `Nhiều hình ảnh động không liên quan đến nội dung.`
+        ],
+        answer: 1,
+        explain: `Biểu đồ cột hoặc biểu đồ đường thể hiện số liệu qua các năm giúp so sánh và nhận ra xu hướng trực quan nhất.`
+      },
+      {
+        id: 12, topic: `t1`,
+        stem: `Tác động tích cực nào sau đây thể hiện rõ vai trò của công nghệ thông tin trong giáo dục hiện đại?`,
+        options: [
+          `Giúp học sinh dễ dàng sao chép bài tập trên mạng mà không cần suy nghĩ.`,
+          `Tạo điều kiện học tập trực tuyến, tiếp cận kho học liệu số mọi lúc, mọi nơi.`,
+          `Khiến học sinh ít giao tiếp trực tiếp với thầy cô và bạn bè hơn.`,
+          `Làm tăng thời gian sử dụng thiết bị điện tử ngoài giờ học.`
+        ],
+        answer: 1,
+        explain: `Công nghệ thông tin tạo điều kiện học tập trực tuyến và tiếp cận kho học liệu số mọi lúc, mọi nơi.`
+      },
+      {
+        id: 13, topic: `t1`,
+        stem: `Thiết bị nào sau đây có bộ xử lí thông tin?`,
+        options: [
+          `Nồi cơm điện thông minh.`,
+          `Thước kẻ.`,
+          `Bút chì.`,
+          `Quyển vở.`
+        ],
+        answer: 0,
+        explain: `Nồi cơm điện thông minh có bộ xử lí thông tin được tích hợp bên trong.`
+      },
+      {
+        id: 14, topic: `t1`,
+        stem: `Khả năng nào sau đây là thế mạnh của máy tính?`,
+        options: [
+          `Chỉ lưu được văn bản.`,
+          `Tính toán nhanh, lưu trữ lớn và kết nối mạng.`,
+          `Không thể xử lí hình ảnh.`,
+          `Không thể trao đổi thông tin.`
+        ],
+        answer: 1,
+        explain: `Thế mạnh của máy tính là tính toán nhanh, khả năng lưu trữ lớn và kết nối mạng.`
+      },
+      {
+        id: 15, topic: `t1`,
+        stem: `Tiêu chí nào thể hiện thông tin được cập nhật kịp thời?`,
+        options: [
+          `Tính đầy đủ.`,
+          `Tính sử dụng được.`,
+          `Tính mới.`,
+          `Tính bảo mật.`
+        ],
+        answer: 2,
+        explain: `Tính mới thể hiện thông tin được cập nhật kịp thời theo thời điểm hiện tại.`
+      },
+      {
+        id: 16, topic: `t1`,
+        stem: `Thông tin về học phí được công bố từ nhiều năm trước có thể thiếu tiêu chí nào?`,
+        options: [
+          `Tính mới.`,
+          `Tính đầy đủ.`,
+          `Tính sử dụng được.`,
+          `Tính chính xác trong mọi trường hợp.`
+        ],
+        answer: 0,
+        explain: `Thông tin công bố từ nhiều năm trước có thể đã lỗi thời, thiếu tính mới.`
+      },
+      {
+        id: 17, topic: `t1`,
+        stem: `Khi tìm thông tin tuyển sinh lớp 10, nguồn nào phù hợp nhất?`,
+        options: [
+          `Bình luận ẩn danh.`,
+          `Quảng cáo không rõ nguồn.`,
+          `Tin nhắn chuyển tiếp.`,
+          `Trang chính thức của Sở GD&ĐT.`
+        ],
+        answer: 3,
+        explain: `Trang chính thức của Sở GD&ĐT là nguồn tin chính thống, đáng tin cậy nhất về tuyển sinh lớp 10.`
+      },
+      {
+        id: 18, topic: `t4`,
+        stem: `Khi sử dụng hình ảnh và video trong bài trình chiếu, nguyên tắc nào sau đây giúp bài trình bày hiệu quả và hợp lí?`,
+        options: [
+          `Chèn càng nhiều hình ảnh, video càng tốt trên một trang chiếu.`,
+          `Sử dụng hình ảnh, video rõ nét, đúng chủ đề, kích thước hài hòa và có trích dẫn nguồn nếu cần.`,
+          `Dùng hình nền sặc sỡ có độ tương phản thấp với chữ viết.`,
+          `Chỉ dùng video dài hàng chục phút để thay thế toàn bộ lời thuyết trình.`
+        ],
+        answer: 1,
+        explain: `Hình ảnh, video trong bài trình chiếu cần rõ nét, đúng chủ đề, kích thước hài hòa và trích dẫn nguồn nếu cần.`
+      },
+      {
+        id: 19, topic: `t1`,
+        stem: `Một bài báo đăng tải kết quả thi đại học của năm trước nhưng ghi tiêu đề là kết quả năm nay để thu hút người đọc. Thông tin này vi phạm tiêu chí nào về chất lượng thông tin?`,
+        options: [
+          `Tính sử dụng được.`,
+          `Tính đầy đủ.`,
+          `Tính mới và tính chính xác.`,
+          `Tính bảo mật.`
+        ],
+        answer: 2,
+        explain: `Dữ liệu năm trước nên thiếu tính mới, đồng thời ghi tiêu đề là kết quả năm nay là sai sự thật nên vi phạm tính chính xác.`
+      },
+      {
+        id: 20, topic: `t1`,
+        stem: `Khi tìm hiểu thông tin để chọn trường THPT phù hợp, Lan chỉ xem điểm chuẩn mà không xem thông tin về tổ hợp môn học, địa chỉ và học phí. Thông tin Lan thu thập đang thiếu tiêu chí nào?`,
+        options: [
+          `Tính đầy đủ.`,
+          `Tính mới.`,
+          `Tính chính xác.`,
+          `Tính khách quan.`
+        ],
+        answer: 0,
+        explain: `Thiếu các thông tin cần thiết như tổ hợp môn học, địa chỉ và học phí là thiếu tính đầy đủ.`
+      },
+      {
+        id: 21, topic: `t3`,
+        stem: `Phần mềm mô phỏng có chức năng chính nào?`,
+        options: [
+          `Chỉ soạn văn bản.`,
+          `Chỉ lưu ảnh.`,
+          `Thay thế mọi thiết bị.`,
+          `Tái hiện đối tượng hoặc quá trình trong môi trường máy tính.`
+        ],
+        answer: 3,
+        explain: `Chức năng chính của phần mềm mô phỏng là tái hiện đối tượng hoặc quá trình trong môi trường máy tính.`
+      },
+      {
+        id: 22, topic: `t3`,
+        stem: `Khi thực hành với phần mềm mô phỏng, việc thay đổi tham số nhằm mục đích gì?`,
+        options: [
+          `Xóa phần mềm.`,
+          `Quan sát và tìm hiểu sự thay đổi của kết quả.`,
+          `Tăng dung lượng ổ cứng.`,
+          `Ngắt kết nối mạng.`
+        ],
+        answer: 1,
+        explain: `Thay đổi tham số trong phần mềm mô phỏng giúp quan sát và tìm hiểu sự thay đổi của kết quả.`
+      },
+      {
+        id: 23, topic: `t3`,
+        stem: `PhET thường được sử dụng để làm gì?`,
+        options: [
+          `Mô phỏng các thí nghiệm khoa học.`,
+          `Soạn thư điện tử.`,
+          `Quản lí tệp.`,
+          `Nén dữ liệu.`
+        ],
+        answer: 0,
+        explain: `PhET thường được sử dụng để mô phỏng các thí nghiệm khoa học (Vật lí, Hóa học, Toán học...).`
+      },
+      {
+        id: 24, topic: `t3`,
+        stem: `Lợi ích của mô phỏng trong học tập là gì?`,
+        options: [
+          `Luôn thay thế hoàn toàn thực nghiệm.`,
+          `Không cần quan sát.`,
+          `Hỗ trợ thử nghiệm an toàn, tiết kiệm.`,
+          `Chỉ dùng để giải trí.`
+        ],
+        answer: 2,
+        explain: `Mô phỏng hỗ trợ thực hành, thử nghiệm an toàn và tiết kiệm thời gian, chi phí.`
+      },
+      {
+        id: 25, topic: `t4`,
+        stem: `Sơ đồ tư duy thường bắt đầu từ đâu?`,
+        options: [
+          `Một bảng số liệu.`,
+          `Một tệp âm thanh.`,
+          `Một trang web bất kì.`,
+          `Chủ đề trung tâm.`
+        ],
+        answer: 3,
+        explain: `Sơ đồ tư duy bắt đầu từ chủ đề trung tâm rồi phát triển ra các nhánh.`
+      },
+      {
+        id: 26, topic: `t4`,
+        stem: `Để thể hiện mối quan hệ giữa các ý tưởng, nên dùng công cụ nào?`,
+        options: [
+          `Trình phát nhạc.`,
+          `Sơ đồ tư duy.`,
+          `Trình quản lí tệp.`,
+          `Máy tính bỏ túi.`
+        ],
+        answer: 1,
+        explain: `Sơ đồ tư duy giúp tổ chức và thể hiện trực quan mối quan hệ giữa các ý tưởng.`
+      },
+      {
+        id: 27, topic: `t4`,
+        stem: `Khi cần thể hiện xu hướng số liệu qua các năm, nên dùng gì?`,
+        options: [
+          `Biểu đồ đường.`,
+          `Đoạn văn dài.`,
+          `Hình nền trang trí.`,
+          `Tệp âm thanh.`
+        ],
+        answer: 0,
+        explain: `Biểu đồ đường phù hợp nhất để thể hiện xu hướng thay đổi của số liệu qua các năm.`
+      },
+      {
+        id: 28, topic: `t5`,
+        stem: `Trong Excel, công cụ nào giúp giới hạn dữ liệu nhập vào ô?`,
+        options: [
+          `Sort.`,
+          `Filter.`,
+          `Data Validation.`,
+          `Print.`
+        ],
+        answer: 2,
+        explain: `Công cụ Data Validation (Xác thực dữ liệu) dùng để giới hạn và kiểm soát dữ liệu nhập vào ô.`
+      },
+      {
+        id: 29, topic: `t5`,
+        stem: `Trong Data Validation, kiểu List dùng để làm gì?`,
+        options: [
+          `Chỉ nhập ngày tháng.`,
+          `Tự động tính tổng.`,
+          `Chỉ nhập số thập phân.`,
+          `Tạo danh sách các giá trị để lựa chọn.`
+        ],
+        answer: 3,
+        explain: `Kiểu List trong Data Validation tạo danh sách các giá trị định sẵn để người dùng lựa chọn.`
+      },
+      {
+        id: 30, topic: `t5`,
+        stem: `Muốn chỉ nhập số nguyên từ 1 đến 10, cần chọn thiết lập nào?`,
+        options: [
+          `Text length, 1 đến 10.`,
+          `Whole number, Between, 1 và 10.`,
+          `List, để trống Source.`,
+          `Decimal, Greater than 10.`
+        ],
+        answer: 1,
+        explain: `Để chỉ nhận số nguyên trong khoảng 1 đến 10, chọn Allow: Whole number, Data: Between, Minimum: 1, Maximum: 10.`
+      }
+    ];
+
+    const PART2_QUESTIONS = [
+      {
+        id: 1, topic: `t3`,
+        stem: `Trong giờ Tin học, nhóm của bạn Minh được giao nhiệm vụ tìm hiểu về phần mềm mô phỏng. Nhóm sử dụng phần mềm PhET Interactive Simulations để mô phỏng chuyển động của con lắc đơn: thay đổi chiều dài dây, khối lượng quả nặng và góc lệch ban đầu, rồi quan sát chu kì dao động trên màn hình. Sau đó, nhóm tìm hiểu thêm về các phần mềm mô phỏng khác, như phần mềm mô phỏng lái xe dùng để huấn luyện tài xế và phần mềm mô phỏng sự lây lan của dịch bệnh. Từ những hoạt động trên, các bạn đưa ra các nhận định sau:`,
+        items: [
+          { key: `a`, text: `PhET (mô phỏng con lắc đơn), phần mềm mô phỏng lái xe và phần mềm mô phỏng sự lây lan của dịch bệnh đều là ví dụ về phần mềm mô phỏng.`, answer: true },
+          { key: `b`, text: `Khi thay đổi các thông số trong phần mềm PhET và quan sát kết quả, nhóm có thể rút ra kiến thức: chu kì dao động của con lắc đơn phụ thuộc vào chiều dài dây treo.`, answer: true },
+          { key: `c`, text: `Mô phỏng bằng máy tính chỉ có tác dụng minh họa lại những điều đã biết, không giúp con người khám phá tri thức mới hay giải quyết vấn đề thực tế.`, answer: false },
+          { key: `d`, text: `Dùng phần mềm mô phỏng lái xe để luyện tập giúp học viên làm quen với tình huống nguy hiểm mà không gây hại thực tế, vì máy tính tái hiện được thế giới thực một cách an toàn.`, answer: true }
+        ]
+      },
+      {
+        id: 2, topic: `t4`,
+        stem: `Lớp 9A được giao làm sơ đồ tư duy về chủ đề “Bảo vệ môi trường” bằng phần mềm sơ đồ tư duy trên máy tính. Bạn Lan là nhóm trưởng và muốn sơ đồ vừa gọn vừa đầy đủ thông tin. Nhóm có sẵn một tệp văn bản báo cáo, vài ảnh chụp khu vực rác thải, một video phỏng vấn người dân và một trang tính thống kê lượng rác thải theo tháng. Các bạn đưa ra các nhận định sau:`,
+        items: [
+          { key: `a`, text: `Có thể đính kèm tệp văn bản báo cáo vào một nhánh của sơ đồ tư duy để người xem mở ra đọc khi cần, thay vì chép toàn bộ nội dung lên nhánh.`, answer: true },
+          { key: `b`, text: `Phần mềm sơ đồ tư duy cho phép chèn ảnh chụp khu vực rác thải vào nhánh tương ứng để minh họa trực quan cho ý chính.`, answer: true },
+          { key: `c`, text: `Sơ đồ tư duy chỉ chứa được các từ khóa dạng chữ, không thể đính kèm video hay trang tính, nên nhóm phải xóa video phỏng vấn và bảng thống kê.`, answer: false },
+          { key: `d`, text: `Việc đính kèm trang tính thống kê và video phỏng vấn vào các nhánh phù hợp giúp sơ đồ tư duy giữ được bố cục ngắn gọn mà vẫn cung cấp được dữ liệu và thông tin chi tiết.`, answer: true }
+        ]
+      },
+      {
+        id: 3, topic: `t4`,
+        stem: `Nhóm bạn Hà được giao thuyết trình chủ đề “Tác hại của thuốc lá đối với sức khỏe học sinh” trước lớp. Các thành viên chia nhau làm việc: Hà lập sơ đồ tư duy chung của nhóm để thống nhất các ý chính, rồi cả nhóm cùng soạn bài trình chiếu trên một tệp dùng chung. Khi thiết kế, nhóm có số liệu thống kê tỉ lệ học sinh hút thuốc qua các năm, vài hình ảnh minh họa và một đoạn video ngắn dài 2 phút. Các bạn đưa ra các nhận định sau:`,
+        items: [
+          { key: `a`, text: `Nhóm nên dùng biểu đồ để thể hiện số liệu tỉ lệ học sinh hút thuốc qua các năm, vì biểu đồ giúp người xem so sánh và nhận ra xu hướng nhanh hơn so với đọc một dãy số.`, answer: true },
+          { key: `b`, text: `Để bài trình chiếu hấp dẫn, nhóm nên chèn thật nhiều hình ảnh và video vào mỗi trang chiếu, càng nhiều càng tốt, không cần quan tâm đến nội dung có liên quan hay không.`, answer: false },
+          { key: `c`, text: `Hình ảnh và video chỉ nên được chèn khi phục vụ cho nội dung của trang chiếu; đoạn video ngắn nên đặt ở đúng trang cần minh họa và có kích thước, thời lượng phù hợp với thời gian thuyết trình.`, answer: true },
+          { key: `d`, text: `Sơ đồ tư duy chung giúp các thành viên thống nhất ý chính và phân công công việc, còn bài trình chiếu dùng chung giúp cả nhóm cùng soạn thảo và trình bày kết quả hợp tác với người xem.`, answer: true }
+        ]
+      },
+      {
+        id: 4, topic: `t5`,
+        stem: `Lớp 9B thực hiện dự án “Quản lí thu chi quỹ lớp” bằng phần mềm bảng tính điện tử. Bạn Nam là thủ quỹ, lập một trang tính gồm các cột: Ngày, Nội dung, Khoản thu, Khoản chi. Đầu học kì, lớp thu quỹ của 40 bạn, sau đó phát sinh các khoản chi như mua nước uống, in tài liệu... Cuối tháng, cô giáo chủ nhiệm yêu cầu báo cáo tổng thu, tổng chi, số tiền còn lại và khoản chi nào lớn nhất. Các bạn đưa ra các nhận định sau:`,
+        items: [
+          { key: `a`, text: `Nam nên dùng hàm (ví dụ SUM) để tính tổng thu, tổng chi, và dùng công thức lấy tổng thu trừ tổng chi để tính số tiền còn lại, nhờ đó khi nhập thêm dữ liệu thì kết quả tự động cập nhật.`, answer: true },
+          { key: `b`, text: `Để nhanh, Nam nên tự tính tổng bằng máy tính cầm tay rồi gõ trực tiếp kết quả vào ô, vì cách này chính xác hơn dùng công thức trong bảng tính.`, answer: false },
+          { key: `c`, text: `Nam có thể dùng chức năng sắp xếp hoặc lọc dữ liệu để tìm khoản chi lớn nhất, và dùng biểu đồ để thể hiện tỉ lệ các khoản chi cho báo cáo trực quan.`, answer: true },
+          { key: `d`, text: `Thực hiện dự án bảng tính hiệu quả cần có các bước: xác định bài toán và dữ liệu cần quản lí, thiết kế cấu trúc bảng, nhập dữ liệu và dùng công thức, hàm xử lí, trình bày kết quả và kiểm tra, hoàn thiện.`, answer: true }
+        ]
+      },
+      {
+        id: 5, topic: `t1`,
+        stem: `Một nhóm tìm thông tin tuyển sinh lớp 10 trên Internet để chọn trường.`,
+        items: [
+          { key: `a`, text: `Nên ưu tiên trang chính thức của Sở GD&ĐT.`, answer: true },
+          { key: `b`, text: `Thông tin càng nhiều lượt thích càng chắc chắn đúng.`, answer: false },
+          { key: `c`, text: `Cần kiểm tra thời điểm đăng tin.`, answer: true },
+          { key: `d`, text: `Chỉ cần biết điểm chuẩn là đủ để chọn trường.`, answer: false, verifyNote: `Lưu ý kiểm tra bản gốc đề cương: khi trích xuất bảng từ tệp PDF, dấu X ở ý 5d bị mất vạch chia cột. Theo kiến thức tại Câu 20 Phần I (chỉ xem điểm chuẩn là thiếu tính đầy đủ), đáp án phù hợp là Sai — giáo viên vui lòng đối chiếu lại bảng đáp án in giấy.` }
+        ]
+      },
+      {
+        id: 6, topic: `t1`,
+        stem: `Khi tìm hiểu tác động của công nghệ số, học sinh quan sát các thiết bị trong gia đình.`,
+        items: [
+          { key: `a`, text: `Ti vi thông minh có bộ xử lí thông tin.`, answer: true },
+          { key: `b`, text: `Máy tính chỉ được dùng để giải trí.`, answer: false },
+          { key: `c`, text: `Thiết bị số có thể hỗ trợ học tập.`, answer: true },
+          { key: `d`, text: `Sử dụng công nghệ đúng cách giúp hạn chế tác động tiêu cực.`, answer: true }
+        ]
+      },
+      {
+        id: 7, topic: `t2`,
+        stem: `Nhóm học sinh làm bài giới thiệu một di tích và tìm ảnh trên mạng.`,
+        items: [
+          { key: `a`, text: `Cần kiểm tra quyền sử dụng ảnh.`, answer: true },
+          { key: `b`, text: `Có thể nhận ảnh của người khác là của mình.`, answer: false },
+          { key: `c`, text: `Nên ghi nguồn ảnh đã sử dụng.`, answer: true },
+          { key: `d`, text: `Có thể công khai thông tin riêng tư của người khác mà không cần xin phép.`, answer: false }
+        ]
+      },
+      {
+        id: 8, topic: `t3`,
+        stem: `Học sinh sử dụng phần mềm mô phỏng để tìm hiểu sự thay đổi của một hiện tượng.`,
+        items: [
+          { key: `a`, text: `Có thể thay đổi tham số và quan sát kết quả.`, answer: true },
+          { key: `b`, text: `Mô phỏng luôn thay thế được mọi thí nghiệm thực tế.`, answer: false },
+          { key: `c`, text: `Mô phỏng có thể giúp tiết kiệm chi phí.`, answer: true },
+          { key: `d`, text: `Không cần rút ra nhận xét sau khi quan sát.`, answer: false }
+        ]
+      },
+      {
+        id: 9, topic: `t4`,
+        stem: `Nhóm lập sơ đồ tư duy về hoạt động của lớp.`,
+        items: [
+          { key: `a`, text: `Chủ đề chính thường đặt ở trung tâm.`, answer: true },
+          { key: `b`, text: `Các nhánh giúp tổ chức ý tưởng.`, answer: true },
+          { key: `c`, text: `Không thể đính kèm tệp vào sơ đồ.`, answer: false },
+          { key: `d`, text: `Có thể dùng hình ảnh phù hợp để minh họa.`, answer: true }
+        ]
+      },
+      {
+        id: 10, topic: `t4`,
+        stem: `Lớp chuẩn bị bài trình chiếu báo cáo kết quả hoạt động.`,
+        items: [
+          { key: `a`, text: `Biểu đồ giúp so sánh số liệu.`, answer: true },
+          { key: `b`, text: `Càng nhiều hiệu ứng càng dễ theo dõi.`, answer: false },
+          { key: `c`, text: `Hình ảnh cần phù hợp nội dung.`, answer: true },
+          { key: `d`, text: `Có thể dùng liên kết để mở tài liệu bổ sung.`, answer: true, verifyNote: `Lưu ý kiểm tra bản gốc đề cương: khi trích xuất bảng từ tệp PDF, dấu X ở ý 10d bị mất vạch chia cột. Theo kiến thức SGK Tin học 9, liên kết dùng để mở tài liệu bổ sung nên đáp án là Đúng — giáo viên vui lòng đối chiếu lại bảng đáp án in giấy.` }
+        ]
+      },
+      {
+        id: 11, topic: `t5`,
+        stem: `Một trang tính Excel cần giới hạn dữ liệu nhập vào cột số lượng.`,
+        items: [
+          { key: `a`, text: `Có thể dùng Data Validation.`, answer: true },
+          { key: `b`, text: `Whole number dùng để giới hạn số nguyên.`, answer: true },
+          { key: `c`, text: `List chỉ dùng để tính tổng.`, answer: false },
+          { key: `d`, text: `Có thể đặt điều kiện Between để giới hạn khoảng giá trị.`, answer: true }
+        ]
+      },
+      {
+        id: 12, topic: `t5`,
+        stem: `Bạn An thiết lập xác thực dữ liệu trong Excel để hạn chế nhập sai.`,
+        items: [
+          { key: `a`, text: `Có thể dùng Input Message để hướng dẫn khi chọn ô.`, answer: true },
+          { key: `b`, text: `Error Alert dùng để thông báo khi nhập dữ liệu không hợp lệ.`, answer: true },
+          { key: `c`, text: `Mọi thiết lập xác thực đều tự động sửa dữ liệu sai thành đúng.`, answer: false },
+          { key: `d`, text: `Có thể dùng List để tạo danh sách lựa chọn.`, answer: true }
+        ]
+      }
+    ];
+
+    const PART3_QUESTIONS = [
+      {
+        id: 1, topic: `t1`,
+        question: `Em hãy nêu hai ứng dụng của máy tính trong đời sống và phân tích một tác động tích cực, một tác động tiêu cực của công nghệ thông tin. Đề xuất cách sử dụng phù hợp.`,
+        guide: `Ví dụ: quản lí hồ sơ bệnh viện, học trực tuyến.\n• Tích cực: tiếp cận học liệu nhanh.\n• Tiêu cực: sử dụng thiếu hợp lí có thể ảnh hưởng sức khỏe.\n• Đề xuất: Cần sử dụng đúng mục đích, phân bổ thời gian và bảo vệ thông tin cá nhân.`
+      },
+      {
+        id: 2, topic: `t5`,
+        question: `Em hãy trình bày cách thiết lập xác thực dữ liệu trong Excel cho cột điểm chỉ nhận số nguyên từ 0 đến 10. Nêu tác dụng của thông báo lỗi.`,
+        guide: `• Các bước thiết lập: Chọn vùng ô → Data → Data Validation → Settings; Allow: Whole number; Data: Between; Minimum: 0; Maximum: 10.\n• Trong Error Alert, thiết lập thông báo và kiểu cảnh báo phù hợp (Stop nếu cần ngăn nhập sai).`
+      },
+      {
+        id: 3, topic: `t4`,
+        question: `Trình bày các bước đính kèm tệp vào sơ đồ tư duy.`,
+        guide: `• Bước 1: Chọn thẻ Insert.\n• Bước 2: Chọn Picture để chèn hình ảnh minh họa vào sơ đồ tư duy.\n• Bước 3: Chọn Attachment nếu muốn đính kèm các tệp như văn bản, video, bảng tính,...\n• Bước 4: Thực hiện theo hướng dẫn của phần mềm để chọn tệp cần đính kèm.`
+      },
+      {
+        id: 4, topic: `t3`,
+        question: `Em hãy:\na) Nêu tên 02 phần mềm mô phỏng dùng trong học tập mà em biết.\nb) Trình bày 02 lợi ích của việc sử dụng phần mềm mô phỏng thế giới thực trên máy tính giúp con người khám phá tri thức và giải quyết vấn đề.`,
+        guide: `a) Nêu đúng 02 phần mềm mô phỏng dùng trong học tập:\n• Phần mềm thứ 1: PhET (phần mềm mô phỏng các thí nghiệm Vật lí, Hóa học, Toán học và các môn khoa học).\n• Phần mềm thứ 2: Yenka (phần mềm mô phỏng các thí nghiệm khoa học, mạch điện và các hiện tượng trong học tập).\n(Gợi ý tham khảo: PhET Interactive Simulations, GeoGebra, Crocodile Physics, Yenka, ChemLab, Solar System Scope...)\n\nb) Nêu đúng 02 lợi ích của phần mềm mô phỏng:\n• Lợi ích thứ 1: Giúp con người quan sát, tìm hiểu và khám phá những hiện tượng, sự vật trong thực tế một cách trực quan, sinh động.\n• Lợi ích thứ 2: Giúp thực hành, thử nghiệm và kiểm tra các phương án giải quyết vấn đề an toàn, tiết kiệm thời gian và chi phí.`
+      },
+      {
+        id: 5, topic: `t5`,
+        question: `Tình huống thực tế: Lớp em tổ chức hoạt động ngoại khóa và sử dụng phần mềm Excel để lập danh sách học sinh đăng ký tham gia. Bảng danh sách gồm các cột: A (Họ tên), B (Lớp), C (Giới tính), D (Số buổi tham gia). Để hạn chế nhập sai thông tin, em hãy trả lời các câu hỏi sau:\n1. Trong Excel, em cần chọn cột nào để thiết lập chỉ cho phép nhập giới tính là “Nam” hoặc “Nữ”?\n2. Để tạo danh sách cho phép chọn “Nam” hoặc “Nữ” thay vì phải tự nhập, em sử dụng công cụ nào và chọn kiểu dữ liệu gì?\n3. Đối với cột D (Số buổi tham gia), em cần thiết lập điều kiện như thế nào để chỉ cho phép nhập số nguyên từ 1 đến 10?\n4. Khi bạn nhập số buổi tham gia không đúng quy định, em cần thiết lập chức năng nào để Excel hiển thị thông báo nhắc nhở hoặc cảnh báo lỗi?`,
+        guide: `1. Chọn vùng dữ liệu ở cột C (Giới tính), không chọn ô tiêu đề.\n2. Sử dụng công cụ Data Validation, trong mục Allow chọn List, tại Source nhập Nam,Nữ để tạo danh sách lựa chọn.\n3. Chọn vùng dữ liệu ở cột D, mở Data Validation, chọn Allow là Whole number, chọn Data là between, nhập Minimum = 1 và Maximum = 10.\n4. Trong hộp thoại Data Validation, thiết lập thẻ Error Alert để hiển thị thông báo khi học sinh nhập dữ liệu không hợp lệ.`
+      },
+      {
+        id: 6, topic: `t1`,
+        question: `Em hãy đánh giá chất lượng thông tin khi tìm hiểu trường THPT theo bốn tiêu chí đã học. Nêu một ví dụ minh họa.`,
+        guide: `• Tính mới: cập nhật thông tin tuyển sinh.\n• Tính chính xác: đối chiếu nguồn chính thức.\n• Tính đầy đủ: có điểm chuẩn, học phí, địa chỉ, môn học.\n• Tính sử dụng được: phù hợp mục tiêu chọn trường.\n• Ví dụ minh họa: kiểm tra thông báo tuyển sinh mới nhất của Sở GD&ĐT trước khi đăng kí.`
+      }
+    ];
+
+    // =========================================================================
+    // 2. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ BỀN VỮNG (notebookAppApi)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeView: `home`,
+      autoAdvance: true,
+      p1Index: 0,
+      p2Index: 0,
+      p1Filter: `all`,
+      p2Filter: `all`,
+      p1Answers: {},      // { qId: 0..3 }
+      p1Flags: {},        // { qId: true }
+      p1Submitted: false,
+      p2Answers: {},      // { "1_a": true/false }
+      p2Flags: {},        // { qId: true }
+      p2Submitted: false,
+      p3Answers: {},      // { qId: "text" }
+      p3Saved: {},        // { qId: true }
+      p3GuidesOpen: {},   // { qId: true }
+      p3SelfChecked: {},  // { qId: true }
+      timerDuration: 0,
+      timerRemaining: 0,
+      timerRunning: false
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let autoAdvanceTimerId = null;
+    let countdownIntervalId = null;
+
+    function cloneState(src) {
+      return JSON.parse(JSON.stringify(src));
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore transient host persistence error
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 3. TIỆN ÍCH LỌC & TÍNH TOÁN CHỈ SỐ
+    // =========================================================================
+    function getFilteredPart1() {
+      if (appState.p1Filter === `all`) return PART1_QUESTIONS;
+      return PART1_QUESTIONS.filter(function(q) { return q.topic === appState.p1Filter; });
+    }
+
+    function getFilteredPart2() {
+      if (appState.p2Filter === `all`) return PART2_QUESTIONS;
+      return PART2_QUESTIONS.filter(function(q) { return q.topic === appState.p2Filter; });
+    }
+
+    function countPart1Answered() {
+      return PART1_QUESTIONS.filter(function(q) {
+        return typeof appState.p1Answers[q.id] === `number`;
+      }).length;
+    }
+
+    function countPart1Correct() {
+      return PART1_QUESTIONS.filter(function(q) {
+        return appState.p1Answers[q.id] === q.answer;
+      }).length;
+    }
+
+    function countPart2ItemsAnswered() {
+      let count = 0;
+      PART2_QUESTIONS.forEach(function(q) {
+        q.items.forEach(function(item) {
+          const key = q.id + `_` + item.key;
+          if (typeof appState.p2Answers[key] === `boolean`) count += 1;
+        });
+      });
+      return count;
+    }
+
+    function countPart2QuestionsComplete() {
+      return PART2_QUESTIONS.filter(function(q) {
+        return q.items.every(function(item) {
+          return typeof appState.p2Answers[q.id + `_` + item.key] === `boolean`;
+        });
+      }).length;
+    }
+
+    function countPart2ItemsCorrect() {
+      let count = 0;
+      PART2_QUESTIONS.forEach(function(q) {
+        q.items.forEach(function(item) {
+          const key = q.id + `_` + item.key;
+          if (appState.p2Answers[key] === item.answer) count += 1;
+        });
+      });
+      return count;
+    }
+
+    function countPart2QuestionsAllCorrect() {
+      return PART2_QUESTIONS.filter(function(q) {
+        return q.items.every(function(item) {
+          return appState.p2Answers[q.id + `_` + item.key] === item.answer;
+        });
+      }).length;
+    }
+
+    function countPart3Done() {
+      return PART3_QUESTIONS.filter(function(q) {
+        const text = (appState.p3Answers[q.id] || ``).trim();
+        return text.length > 0 && appState.p3Saved[q.id];
+      }).length;
+    }
+
+    function formatTime(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return String(m).padStart(2, `0`) + `:` + String(s).padStart(2, `0`);
+    }
+
+    function getTopicObj(topicId) {
+      return TOPICS.find(function(t) { return t.id === topicId; }) || TOPICS[0];
+    }
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG & ĐỒNG HỒ LÀM BÀI
+    // =========================================================================
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      const views = [`home`, `part1`, `part2`, `part3`, `results`];
+      views.forEach(function(v) {
+        const section = document.getElementById(`view-` + v);
+        const tab = document.getElementById(`tab-` + v);
+        if (section) {
+          if (v === viewName) section.classList.remove(`hidden`);
+          else section.classList.add(`hidden`);
+        }
+        if (tab) {
+          tab.setAttribute(`aria-selected`, v === viewName ? `true` : `false`);
+        }
+      });
+      renderCurrentView();
+      persistState();
+    }
+
+    function jumpToTopic(topicId, targetPart) {
+      if (targetPart === `part2`) {
+        appState.p2Filter = topicId;
+        appState.p2Index = 0;
+        switchView(`part2`);
+      } else {
+        appState.p1Filter = topicId;
+        appState.p1Index = 0;
+        switchView(`part1`);
+      }
+    }
+
+    function handleTimerPresetChange(val) {
+      const seconds = parseInt(val, 10) || 0;
+      if (countdownIntervalId) {
+        clearInterval(countdownIntervalId);
+        countdownIntervalId = null;
+      }
+      appState.timerDuration = seconds;
+      appState.timerRemaining = seconds;
+      appState.timerRunning = seconds > 0;
+      if (appState.timerRunning) {
+        startCountdownTick();
+      }
+      renderTimerDisplay();
+      persistState();
+    }
+
+    function startCountdownTick() {
+      if (countdownIntervalId) clearInterval(countdownIntervalId);
+      countdownIntervalId = setInterval(function() {
+        if (!appState.timerRunning) return;
+        if (appState.timerRemaining > 0) {
+          appState.timerRemaining -= 1;
+          renderTimerDisplay();
+          if (appState.timerRemaining % 15 === 0) persistState();
+        }
+        if (appState.timerRemaining <= 0) {
+          appState.timerRunning = false;
+          clearInterval(countdownIntervalId);
+          countdownIntervalId = null;
+          submitAllExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderTimerDisplay() {
+      const displayEl = document.getElementById(`timer-display`);
+      const textEl = document.getElementById(`timer-text`);
+      const selectEl = document.getElementById(`timer-preset`);
+      if (selectEl) selectEl.value = String(appState.timerDuration);
+      if (!displayEl || !textEl) return;
+
+      if (appState.timerDuration === 0) {
+        textEl.textContent = `--:--`;
+        displayEl.classList.remove(`urgent`);
+        return;
+      }
+      textEl.textContent = formatTime(appState.timerRemaining);
+      if (appState.timerRemaining > 0 && appState.timerRemaining <= 120) {
+        displayEl.classList.add(`urgent`);
+      } else {
+        displayEl.classList.remove(`urgent`);
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDER TỔNG QUAN & CHỈ SỐ TIẾN ĐỘ
+    // =========================================================================
+    function renderSummaryStrip() {
+      const p1Done = countPart1Answered();
+      const p2ItemsDone = countPart2ItemsAnswered();
+      const p2QDone = countPart2QuestionsComplete();
+      const p3Done = countPart3Done();
+      const totalDoneQ = p1Done + p2QDone + p3Done;
+      const pct = Math.round((totalDoneQ / 48) * 100);
+
+      const overallPctEl = document.getElementById(`stat-overall-pct`);
+      const overallDescEl = document.getElementById(`stat-overall-desc`);
+      const overallBarEl = document.getElementById(`overall-progress-bar`);
+      const cardOverall = document.getElementById(`card-overall`);
+      if (overallPctEl) overallPctEl.textContent = pct + `%`;
+      if (overallDescEl) overallDescEl.textContent = totalDoneQ + ` / 48 câu đã trả lời`;
+      if (overallBarEl) overallBarEl.style.width = pct + `%`;
+      if (cardOverall) cardOverall.dataset.status = pct === 100 ? `ok` : `info`;
+
+      const p1Val = document.getElementById(`stat-p1-val`);
+      const p1Desc = document.getElementById(`stat-p1-desc`);
+      const cardP1 = document.getElementById(`card-part1`);
+      const badgeP1 = document.getElementById(`badge-p1`);
+      if (badgeP1) badgeP1.textContent = p1Done + `/30`;
+      if (appState.p1Submitted) {
+        const p1Ok = countPart1Correct();
+        const p1Pct = Math.round((p1Ok / 30) * 100);
+        if (p1Val) p1Val.textContent = p1Ok + ` / 30 đúng`;
+        if (p1Desc) {
+          p1Desc.textContent = `Tỉ lệ chính xác: ` + p1Pct + `%`;
+          p1Desc.className = p1Pct >= 70 ? `status-caption ok` : `status-caption`;
+        }
+        if (cardP1) cardP1.dataset.status = p1Pct >= 70 ? `ok` : (p1Pct >= 50 ? `warn` : `alert`);
+      } else {
+        if (p1Val) p1Val.textContent = p1Done + ` / 30`;
+        if (p1Desc) {
+          p1Desc.textContent = p1Done === 30 ? `Đã chọn hết, sẵn sàng nộp` : `Còn ` + (30 - p1Done) + ` câu chưa làm`;
+          p1Desc.className = `status-caption`;
+        }
+        if (cardP1) cardP1.dataset.status = `info`;
+      }
+
+      const p2Val = document.getElementById(`stat-p2-val`);
+      const p2Desc = document.getElementById(`stat-p2-desc`);
+      const cardP2 = document.getElementById(`card-part2`);
+      const badgeP2 = document.getElementById(`badge-p2`);
+      if (badgeP2) badgeP2.textContent = p2QDone + `/12`;
+      if (appState.p2Submitted) {
+        const p2OkItems = countPart2ItemsCorrect();
+        const p2OkQ = countPart2QuestionsAllCorrect();
+        const p2Pct = Math.round((p2OkItems / 48) * 100);
+        if (p2Val) p2Val.textContent = p2OkItems + ` / 48 ý đúng`;
+        if (p2Desc) {
+          p2Desc.textContent = p2OkQ + `/12 câu đúng trọn 4/4 ý (` + p2Pct + `%)`;
+          p2Desc.className = p2Pct >= 70 ? `status-caption ok` : `status-caption`;
+        }
+        if (cardP2) cardP2.dataset.status = p2Pct >= 70 ? `ok` : (p2Pct >= 50 ? `warn` : `alert`);
+      } else {
+        if (p2Val) p2Val.textContent = p2ItemsDone + ` / 48 ý`;
+        if (p2Desc) {
+          p2Desc.textContent = p2QDone + ` / 12 câu đủ 4 ý`;
+          p2Desc.className = `status-caption`;
+        }
+        if (cardP2) cardP2.dataset.status = `info`;
+      }
+
+      const p3Val = document.getElementById(`stat-p3-val`);
+      const p3Desc = document.getElementById(`stat-p3-desc`);
+      const cardP3 = document.getElementById(`card-part3`);
+      const badgeP3 = document.getElementById(`badge-p3`);
+      if (badgeP3) badgeP3.textContent = p3Done + `/6`;
+      if (p3Val) p3Val.textContent = p3Done + ` / 6`;
+      if (p3Desc) p3Desc.textContent = p3Done === 6 ? `Đã lưu đủ 6 bài làm` : `Đã lưu ` + p3Done + ` câu trả lời`;
+      if (cardP3) cardP3.dataset.status = p3Done === 6 ? `ok` : `info`;
+    }
+
+    function renderHome() {
+      const grid = document.getElementById(`topics-grid`);
+      if (!grid) return;
+
+      const html = TOPICS.map(function(t) {
+        const p1List = PART1_QUESTIONS.filter(function(q) { return q.topic === t.id; });
+        const p2List = PART2_QUESTIONS.filter(function(q) { return q.topic === t.id; });
+        const p3List = PART3_QUESTIONS.filter(function(q) { return q.topic === t.id; });
+
+        const p1Done = p1List.filter(function(q) { return typeof appState.p1Answers[q.id] === `number`; }).length;
+        const p2Done = p2List.filter(function(q) {
+          return q.items.every(function(it) { return typeof appState.p2Answers[q.id + `_` + it.key] === `boolean`; });
+        }).length;
+
+        return `
+          <article class="topic-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-sm);">
+                <span class="chip" data-status="info">${t.code}</span>
+                <i data-lucide="${t.icon}" aria-hidden="true" style="width:20px;height:20px;color:var(--primary);"></i>
+              </div>
+              <h3>${t.name}</h3>
+              <p>${t.desc}</p>
+            </div>
+            <div>
+              <div class="topic-meta">
+                <span>Phần I: <strong>${p1Done}/${p1List.length}</strong> · Phần II: <strong>${p2Done}/${p2List.length}</strong> · Tự luận: <strong>${p3List.length}</strong></span>
+              </div>
+              <div style="display:flex;gap:var(--space-sm);margin-top:var(--space-sm);">
+                <button type="button" class="btn btn-secondary" style="flex:1;" onclick="jumpToTopic('${t.id}','part1')">
+                  Luyện Phần I (${p1List.length})
+                </button>
+                <button type="button" class="btn btn-ghost" style="flex:1;" onclick="jumpToTopic('${t.id}','part2')">
+                  Phần II (${p2List.length})
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      grid.innerHTML = html;
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 6. PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (TỰ ĐỘNG CHUYỂN CÂU)
+    // =========================================================================
+    function toggleAutoAdvance() {
+      appState.autoAdvance = !appState.autoAdvance;
+      updateAutoAdvanceUI();
+      persistState();
+    }
+
+    function updateAutoAdvanceUI() {
+      const btn = document.getElementById(`btn-auto-advance`);
+      const lbl = document.getElementById(`auto-advance-label`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.autoAdvance ? `true` : `false`);
+      if (lbl) lbl.textContent = appState.autoAdvance ? `Bật` : `Tắt`;
+    }
+
+    function setPart1Filter(topicId) {
+      appState.p1Filter = topicId;
+      appState.p1Index = 0;
+      renderPart1();
+      persistState();
+    }
+
+    function goToPart1Question(idx) {
+      const list = getFilteredPart1();
+      if (idx < 0 || idx >= list.length) return;
+      appState.p1Index = idx;
+      renderPart1();
+      persistState();
+    }
+
+    function togglePart1Flag(qId) {
+      appState.p1Flags[qId] = !appState.p1Flags[qId];
+      renderPart1();
+      persistState();
+    }
+
+    function selectPart1Option(qId, optIdx) {
+      if (appState.p1Submitted) return;
+      appState.p1Answers[qId] = optIdx;
+      renderSummaryStrip();
+      renderPart1();
+      persistState();
+
+      if (appState.autoAdvance) {
+        if (autoAdvanceTimerId) clearTimeout(autoAdvanceTimerId);
+        const list = getFilteredPart1();
+        if (appState.p1Index < list.length - 1) {
+          const nextIdx = appState.p1Index + 1;
+          autoAdvanceTimerId = setTimeout(function() {
+            if (appState.activeView === `part1` && !appState.p1Submitted) {
+              appState.p1Index = nextIdx;
+              renderPart1();
+              persistState();
+            }
+          }, 420);
+        }
+      }
+    }
+
+    function submitPart1() {
+      appState.p1Submitted = true;
+      renderSummaryStrip();
+      renderPart1();
+      persistState();
+    }
+
+    function renderPart1() {
+      updateAutoAdvanceUI();
+      const filtersEl = document.getElementById(`p1-topic-filters`);
+      if (filtersEl) {
+        let fHtml = `<button type="button" class="filter-pill ${appState.p1Filter === `all` ? `active` : ``}" onclick="setPart1Filter('all')">Tất cả (${PART1_QUESTIONS.length})</button>`;
+        TOPICS.forEach(function(t) {
+          const cnt = PART1_QUESTIONS.filter(function(q) { return q.topic === t.id; }).length;
+          fHtml += `<button type="button" class="filter-pill ${appState.p1Filter === t.id ? `active` : ``}" onclick="setPart1Filter('${t.id}')">${t.code} (${cnt})</button>`;
+        });
+        filtersEl.innerHTML = fHtml;
+      }
+
+      const list = getFilteredPart1();
+      if (appState.p1Index >= list.length) appState.p1Index = 0;
+      const q = list[appState.p1Index];
+      const stage = document.getElementById(`p1-question-stage`);
+      const letters = [`A`, `B`, `C`, `D`];
+
+      if (stage && q) {
+        const chosen = appState.p1Answers[q.id];
+        const isFlagged = !!appState.p1Flags[q.id];
+        const topic = getTopicObj(q.topic);
+        const submitted = appState.p1Submitted;
+
+        let optionsHtml = q.options.map(function(optText, idx) {
+          let cls = `option-btn`;
+          if (submitted) {
+            if (idx === q.answer) cls += ` correct`;
+            else if (chosen === idx && chosen !== q.answer) cls += ` incorrect`;
+          } else if (chosen === idx) {
+            cls += ` selected`;
+          }
+          return `
+            <button type="button" class="${cls}" ${submitted ? `disabled` : ``} onclick="selectPart1Option(${q.id}, ${idx})">
+              <span class="option-key">${letters[idx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        }).join(``);
+
+        let explainHtml = ``;
+        if (submitted) {
+          const isOk = chosen === q.answer;
+          const statusCls = isOk ? `ok` : `alert`;
+          const prefix = typeof chosen !== `number`
+            ? `Chưa chọn đáp án. Đáp án đúng là <strong>${letters[q.answer]}</strong>.`
+            : (isOk
+              ? `Chính xác! Đáp án đúng là <strong>${letters[q.answer]}</strong>.`
+              : `Chưa đúng (em chọn ${letters[chosen]}). Đáp án đúng là <strong>${letters[q.answer]}</strong>.`);
+          explainHtml = `
+            <div class="callout ${statusCls}">
+              <div>${prefix}</div>
+              <div style="margin-top:4px;"><strong>Căn cứ đề cương:</strong> ${q.explain}</div>
+            </div>
+          `;
+        }
+
+        stage.innerHTML = `
+          <article class="status-card" data-status="${submitted ? (chosen === q.answer ? `ok` : `alert`) : `info`}" style="padding:var(--space-lg);">
+            <div class="question-header">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <span class="q-number-badge">Câu ${q.id}</span>
+                <span class="chip" data-status="info">${topic.code} · ${topic.name}</span>
+              </div>
+              <button type="button" class="btn btn-ghost" style="min-height:38px;padding:6px 12px;font-size:0.84rem;" onclick="togglePart1Flag(${q.id})">
+                <i data-lucide="flag" aria-hidden="true" style="width:15px;height:15px;color:${isFlagged ? `var(--warning)` : `currentColor`};"></i>
+                ${isFlagged ? `Đã đánh dấu xem lại` : `Đánh dấu xem lại`}
+              </button>
+            </div>
+
+            <p class="q-stem">${q.stem}</p>
+            <div class="options-list">${optionsHtml}</div>
+            ${explainHtml}
+
+            <div class="q-footer">
+              <button type="button" class="btn btn-ghost" ${appState.p1Index === 0 ? `disabled` : ``} onclick="goToPart1Question(${appState.p1Index - 1})">
+                <i data-lucide="arrow-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Câu trước
+              </button>
+              <span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--on-surface-variant);">
+                Vị trí ${appState.p1Index + 1} / ${list.length}
+              </span>
+              <button type="button" class="btn btn-primary" ${appState.p1Index === list.length - 1 ? `disabled` : ``} onclick="goToPart1Question(${appState.p1Index + 1})">
+                Câu tiếp theo
+                <i data-lucide="arrow-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      const palette = document.getElementById(`p1-palette-grid`);
+      const pCount = document.getElementById(`p1-palette-count`);
+      const submitBtn = document.getElementById(`btn-submit-p1`);
+      if (pCount) pCount.textContent = countPart1Answered() + ` / 30 đã làm`;
+      if (submitBtn) {
+        submitBtn.disabled = appState.p1Submitted;
+        submitBtn.textContent = appState.p1Submitted ? `Đã chấm Phần I (${countPart1Correct()}/30 đúng)` : `Nộp Phần I & Xem đáp án`;
+      }
+      if (palette) {
+        palette.innerHTML = list.map(function(item, idx) {
+          const chosen = appState.p1Answers[item.id];
+          let cls = `palette-item`;
+          if (idx === appState.p1Index) cls += ` current`;
+          if (appState.p1Flags[item.id]) cls += ` flagged`;
+          if (appState.p1Submitted) {
+            cls += chosen === item.answer ? ` correct` : ` incorrect`;
+          } else if (typeof chosen === `number`) {
+            cls += ` answered`;
+          }
+          return `<button type="button" class="${cls}" onclick="goToPart1Question(${idx})" aria-label="Câu ${item.id}">${item.id}</button>`;
+        }).join(``);
+      }
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 7. PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (12 CÂU · 48 Ý)
+    // =========================================================================
+    function setPart2Filter(topicId) {
+      appState.p2Filter = topicId;
+      appState.p2Index = 0;
+      renderPart2();
+      persistState();
+    }
+
+    function goToPart2Question(idx) {
+      const list = getFilteredPart2();
+      if (idx < 0 || idx >= list.length) return;
+      appState.p2Index = idx;
+      renderPart2();
+      persistState();
+    }
+
+    function togglePart2Flag(qId) {
+      appState.p2Flags[qId] = !appState.p2Flags[qId];
+      renderPart2();
+      persistState();
+    }
+
+    function selectPart2Choice(qId, subKey, val) {
+      if (appState.p2Submitted) return;
+      appState.p2Answers[qId + `_` + subKey] = val;
+      renderSummaryStrip();
+      renderPart2();
+      persistState();
+    }
+
+    function submitPart2() {
+      appState.p2Submitted = true;
+      renderSummaryStrip();
+      renderPart2();
+      persistState();
+    }
+
+    function renderPart2() {
+      const filtersEl = document.getElementById(`p2-topic-filters`);
+      if (filtersEl) {
+        let fHtml = `<button type="button" class="filter-pill ${appState.p2Filter === `all` ? `active` : ``}" onclick="setPart2Filter('all')">Tất cả (${PART2_QUESTIONS.length})</button>`;
+        TOPICS.forEach(function(t) {
+          const cnt = PART2_QUESTIONS.filter(function(q) { return q.topic === t.id; }).length;
+          fHtml += `<button type="button" class="filter-pill ${appState.p2Filter === t.id ? `active` : ``}" onclick="setPart2Filter('${t.id}')">${t.code} (${cnt})</button>`;
+        });
+        filtersEl.innerHTML = fHtml;
+      }
+
+      const pChip = document.getElementById(`p2-progress-chip`);
+      if (pChip) pChip.textContent = countPart2ItemsAnswered() + ` / 48 ý đã chọn`;
+
+      const list = getFilteredPart2();
+      if (appState.p2Index >= list.length) appState.p2Index = 0;
+      const q = list[appState.p2Index];
+      const stage = document.getElementById(`p2-question-stage`);
+
+      if (stage && q) {
+        const isFlagged = !!appState.p2Flags[q.id];
+        const topic = getTopicObj(q.topic);
+        const submitted = appState.p2Submitted;
+
+        let okCount = 0;
+        const rowsHtml = q.items.map(function(it) {
+          const key = q.id + `_` + it.key;
+          const userVal = appState.p2Answers[key];
+          const isAnswered = typeof userVal === `boolean`;
+          const isCorrect = submitted && userVal === it.answer;
+          if (isCorrect) okCount += 1;
+
+          let rowCls = `tf-row`;
+          if (submitted) rowCls += isCorrect ? ` correct` : ` incorrect`;
+
+          let statusBadge = ``;
+          if (submitted) {
+            const ansText = it.answer ? `Đáp án chuẩn: Đúng (Đ)` : `Đáp án chuẩn: Sai (S)`;
+            statusBadge = `<div style="margin-top:6px;font-size:0.84rem;font-weight:700;color:${isCorrect ? `var(--secondary)` : `var(--error)`};">${isCorrect ? `Chính xác` : `Chưa đúng`} · ${ansText}</div>`;
+            if (it.verifyNote) {
+              statusBadge += `<div class="callout warn" style="margin-top:6px;padding:8px 10px;font-size:0.82rem;">${it.verifyNote}</div>`;
+            }
+          }
+
+          return `
+            <div class="${rowCls}">
+              <div>
+                <div class="tf-text"><strong>${it.key})</strong> ${it.text}</div>
+                ${statusBadge}
+              </div>
+              <div class="tf-actions">
+                <button type="button" class="tf-choice ${isAnswered && userVal === true ? `selected-true` : ``}" ${submitted ? `disabled` : ``} onclick="selectPart2Choice(${q.id}, '${it.key}', true)">
+                  Đúng
+                </button>
+                <button type="button" class="tf-choice ${isAnswered && userVal === false ? `selected-false` : ``}" ${submitted ? `disabled` : ``} onclick="selectPart2Choice(${q.id}, '${it.key}', false)">
+                  Sai
+                </button>
+              </div>
+            </div>
+          `;
+        }).join(``);
+
+        stage.innerHTML = `
+          <article class="status-card" data-status="${submitted ? (okCount === 4 ? `ok` : `warn`) : `info`}" style="padding:var(--space-lg);">
+            <div class="question-header">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <span class="q-number-badge">Câu ${q.id}</span>
+                <span class="chip" data-status="info">${topic.code} · ${topic.name}</span>
+                ${submitted ? `<span class="chip" data-status="${okCount === 4 ? `` : `warn`}">${okCount}/4 ý đúng</span>` : ``}
+              </div>
+              <button type="button" class="btn btn-ghost" style="min-height:38px;padding:6px 12px;font-size:0.84rem;" onclick="togglePart2Flag(${q.id})">
+                <i data-lucide="flag" aria-hidden="true" style="width:15px;height:15px;color:${isFlagged ? `var(--warning)` : `currentColor`};"></i>
+                ${isFlagged ? `Đã đánh dấu xem lại` : `Đánh dấu xem lại`}
+              </button>
+            </div>
+
+            <p class="q-stem">${q.stem}</p>
+            <div class="tf-list">${rowsHtml}</div>
+
+            <div class="q-footer">
+              <button type="button" class="btn btn-ghost" ${appState.p2Index === 0 ? `disabled` : ``} onclick="goToPart2Question(${appState.p2Index - 1})">
+                <i data-lucide="arrow-left" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Câu trước
+              </button>
+              <span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--on-surface-variant);">
+                Vị trí ${appState.p2Index + 1} / ${list.length}
+              </span>
+              <button type="button" class="btn btn-primary" ${appState.p2Index === list.length - 1 ? `disabled` : ``} onclick="goToPart2Question(${appState.p2Index + 1})">
+                Câu tiếp theo
+                <i data-lucide="arrow-right" aria-hidden="true" style="width:16px;height:16px;"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }
+
+      const palette = document.getElementById(`p2-palette-grid`);
+      const pCount = document.getElementById(`p2-palette-count`);
+      const submitBtn = document.getElementById(`btn-submit-p2`);
+      if (pCount) pCount.textContent = countPart2QuestionsComplete() + ` / 12 đủ ý`;
+      if (submitBtn) {
+        submitBtn.disabled = appState.p2Submitted;
+        submitBtn.textContent = appState.p2Submitted ? `Đã chấm Phần II (${countPart2ItemsCorrect()}/48 ý)` : `Nộp Phần II & Xem đáp án`;
+      }
+      if (palette) {
+        palette.innerHTML = list.map(function(item, idx) {
+          const answeredCount = item.items.filter(function(it) {
+            return typeof appState.p2Answers[item.id + `_` + it.key] === `boolean`;
+          }).length;
+          const allCorrect = item.items.every(function(it) {
+            return appState.p2Answers[item.id + `_` + it.key] === it.answer;
+          });
+          let cls = `palette-item`;
+          if (idx === appState.p2Index) cls += ` current`;
+          if (appState.p2Flags[item.id]) cls += ` flagged`;
+          if (appState.p2Submitted) {
+            cls += allCorrect ? ` correct` : ` incorrect`;
+          } else if (answeredCount === 4) {
+            cls += ` answered`;
+          } else if (answeredCount > 0) {
+            cls += ` partial`;
+          }
+          return `<button type="button" class="${cls}" onclick="goToPart2Question(${idx})" aria-label="Câu ${item.id} Phần II">${item.id}</button>`;
+        }).join(``);
+      }
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 8. PHẦN III: TỰ LUẬN (6 CÂU — LƯU BÀI & GỢI Ý ĐÁP ÁN, KHÔNG CHẤM ĐÚNG/SAI)
+    // =========================================================================
+    function handleEssayInput(qId, value) {
+      appState.p3Answers[qId] = value;
+      appState.p3Saved[qId] = false;
+      const badge = document.getElementById(`p3-status-` + qId);
+      if (badge) {
+        badge.className = `chip`;
+        badge.dataset.status = `warn`;
+        badge.textContent = `Chưa lưu thay đổi`;
+      }
+    }
+
+    function saveEssayAnswer(qId) {
+      const textarea = document.getElementById(`essay-input-` + qId);
+      if (textarea) {
+        appState.p3Answers[qId] = textarea.value;
+      }
+      const hasText = (appState.p3Answers[qId] || ``).trim().length > 0;
+      appState.p3Saved[qId] = hasText;
+      renderSummaryStrip();
+      renderPart3();
+      persistState();
+    }
+
+    function toggleEssayGuide(qId) {
+      appState.p3GuidesOpen[qId] = !appState.p3GuidesOpen[qId];
+      renderPart3();
+      persistState();
+    }
+
+    function toggleEssaySelfCheck(qId) {
+      appState.p3SelfChecked[qId] = !appState.p3SelfChecked[qId];
+      renderPart3();
+      persistState();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function renderPart3() {
+      const chip = document.getElementById(`p3-progress-chip`);
+      if (chip) chip.textContent = countPart3Done() + ` / 6 câu đã lưu`;
+
+      const container = document.getElementById(`p3-list`);
+      if (!container) return;
+
+      container.innerHTML = PART3_QUESTIONS.map(function(q) {
+        const topic = getTopicObj(q.topic);
+        const val = appState.p3Answers[q.id] || ``;
+        const safeVal = escapeHtml(val);
+        const isSaved = !!appState.p3Saved[q.id] && val.trim().length > 0;
+        const guideOpen = !!appState.p3GuidesOpen[q.id];
+        const selfChecked = !!appState.p3SelfChecked[q.id];
+        const formattedQ = q.question.replace(/\n/g, `<br>`);
+        const formattedGuide = q.guide.replace(/\n/g, `<br>`);
+
+        return `
+          <article class="essay-card ${isSaved ? `done` : ``}">
+            <div class="question-header">
+              <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <span class="q-number-badge">Câu ${q.id}</span>
+                <span class="chip" data-status="info">${topic.code} · ${topic.name}</span>
+              </div>
+              <span class="chip" id="p3-status-${q.id}" data-status="${isSaved ? `` : `info`}">
+                ${isSaved ? `Đã lưu bài làm` : `Chưa lưu`}
+              </span>
+            </div>
+
+            <p class="q-stem">${formattedQ}</p>
+
+            <div class="field-group">
+              <label class="field-label" for="essay-input-${q.id}">Bài làm của em (Câu ${q.id})</label>
+              <textarea id="essay-input-${q.id}" class="essay-textarea" oninput="handleEssayInput(${q.id}, this.value)" placeholder="Nhập câu trả lời của em tại đây...">${safeVal}</textarea>
+            </div>
+
+            <div class="essay-actions">
+              <button type="button" class="btn btn-primary" onclick="saveEssayAnswer(${q.id})">
+                <i data-lucide="save" aria-hidden="true" style="width:16px;height:16px;"></i>
+                Lưu câu trả lời
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="toggleEssayGuide(${q.id})">
+                <i data-lucide="book-open" aria-hidden="true" style="width:16px;height:16px;"></i>
+                ${guideOpen ? `Ẩn gợi ý đáp án` : `Xem gợi ý trả lời`}
+              </button>
+              <button type="button" class="btn ${selfChecked ? `btn-success` : `btn-ghost`}" onclick="toggleEssaySelfCheck(${q.id})">
+                <i data-lucide="check-circle-2" aria-hidden="true" style="width:16px;height:16px;"></i>
+                ${selfChecked ? `Đã tự đối chiếu` : `Đánh dấu đã đối chiếu`}
+              </button>
+            </div>
+
+            ${guideOpen ? `
+              <div class="essay-guide">
+                <div style="font-weight:700;color:var(--on-primary-container);margin-bottom:4px;">Gợi ý trả lời tham khảo (theo đề cương):</div>
+                <div>${formattedGuide}</div>
+              </div>
+            ` : ``}
+          </article>
+        `;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 9. NỘP BÀI TỔNG HỢP & PHÂN TÍCH CHỦ ĐỀ YẾU
+    // =========================================================================
+    function submitAllExam(fromTimeout) {
+      appState.p1Submitted = true;
+      appState.p2Submitted = true;
+      appState.timerRunning = false;
+      if (countdownIntervalId) {
+        clearInterval(countdownIntervalId);
+        countdownIntervalId = null;
+      }
+      PART3_QUESTIONS.forEach(function(q) {
+        const ta = document.getElementById(`essay-input-` + q.id);
+        if (ta && ta.value.trim().length > 0) {
+          appState.p3Answers[q.id] = ta.value;
+          appState.p3Saved[q.id] = true;
+        }
+      });
+      renderSummaryStrip();
+      switchView(`results`);
+      if (fromTimeout) {
+        const banner = document.getElementById(`results-timeout-note`);
+        if (banner) banner.classList.remove(`hidden`);
+      }
+      persistState();
+    }
+
+    function renderResults() {
+      const container = document.getElementById(`results-content`);
+      if (!container) return;
+
+      const bothSubmitted = appState.p1Submitted && appState.p2Submitted;
+      const p1Ok = countPart1Correct();
+      const p1Ans = countPart1Answered();
+      const p1Pct = Math.round((p1Ok / 30) * 100);
+
+      const p2OkItems = countPart2ItemsCorrect();
+      const p2AnsItems = countPart2ItemsAnswered();
+      const p2OkQ = countPart2QuestionsAllCorrect();
+      const p2Pct = Math.round((p2OkItems / 48) * 100);
+
+      const p3SavedCount = countPart3Done();
+      const p3CheckedCount = PART3_QUESTIONS.filter(function(q) { return !!appState.p3SelfChecked[q.id]; }).length;
+
+      const totalObjOk = p1Ok + p2OkItems;
+      const totalObjMax = 78;
+      const totalObjPct = Math.round((totalObjOk / totalObjMax) * 100);
+
+      // Thống kê theo 5 chủ đề
+      const topicStats = TOPICS.map(function(t) {
+        const p1Qs = PART1_QUESTIONS.filter(function(q) { return q.topic === t.id; });
+        const p2Qs = PART2_QUESTIONS.filter(function(q) { return q.topic === t.id; });
+        const p1Right = p1Qs.filter(function(q) { return appState.p1Answers[q.id] === q.answer; }).length;
+        let p2Right = 0;
+        let p2Total = 0;
+        p2Qs.forEach(function(q) {
+          q.items.forEach(function(it) {
+            p2Total += 1;
+            if (appState.p2Answers[q.id + `_` + it.key] === it.answer) p2Right += 1;
+          });
+        });
+        const totalItems = p1Qs.length + p2Total;
+        const rightItems = p1Right + p2Right;
+        const pct = totalItems > 0 ? Math.round((rightItems / totalItems) * 100) : 0;
+        return { topic: t, p1Right: p1Right, p1Total: p1Qs.length, p2Right: p2Right, p2Total: p2Total, rightItems: rightItems, totalItems: totalItems, pct: pct };
+      });
+
+      const weakTopics = topicStats.filter(function(s) { return s.pct < 70; });
+
+      let bannerHtml = ``;
+      if (!bothSubmitted) {
+        bannerHtml = `
+          <div class="callout" style="margin-top:0;margin-bottom:var(--space-lg);">
+            <strong>Chưa nộp đủ bài trắc nghiệm:</strong> Hãy làm và nhấn <strong>Nộp bài &amp; Chấm điểm</strong> để xem đầy đủ thống kê Phần I và Phần II.
+            <div style="margin-top:var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="submitAllExam()">Nộp bài ngay bây giờ</button>
+            </div>
+          </div>
+        `;
+      } else {
+        bannerHtml = `
+          <div class="celebrate-banner">
+            <div style="display:flex;align-items:center;gap:var(--space-md);">
+              <i data-lucide="award" aria-hidden="true" style="width:36px;height:36px;color:var(--tertiary);flex-shrink:0;"></i>
+              <div>
+                <h2 style="margin:0;font-size:1.2rem;">Hoàn thành chấm bài tự động!</h2>
+                <div style="color:var(--secondary);font-size:0.92rem;">
+                  Em đạt <strong>${totalObjOk} / ${totalObjMax}</strong> đơn vị trắc nghiệm chính xác (<strong>${totalObjPct}%</strong>) — Phần I: ${p1Ok}/30 câu, Phần II: ${p2OkItems}/48 ý.
+                </div>
+              </div>
+            </div>
+            <span class="chip">${totalObjPct >= 80 ? `Huy hiệu: Nắm vững kiến thức` : (totalObjPct >= 60 ? `Huy hiệu: Đạt yêu cầu` : `Cần ôn tập thêm`)}</span>
+          </div>
+        `;
+      }
+
+      const rowsHtml = topicStats.map(function(s) {
+        let chipStatus = `ok`;
+        let chipLabel = `Tốt`;
+        if (!bothSubmitted) {
+          chipStatus = `info`;
+          chipLabel = `Chờ chấm`;
+        } else if (s.pct < 50) {
+          chipStatus = `alert`;
+          chipLabel = `Cần ôn kỹ`;
+        } else if (s.pct < 75) {
+          chipStatus = `warn`;
+          chipLabel = `Cần củng cố`;
+        }
+        return `
+          <tr>
+            <td><strong>${s.topic.code}</strong> · ${s.topic.name}</td>
+            <td class="num-cell">${bothSubmitted ? (s.p1Right + `/` + s.p1Total) : `--`}</td>
+            <td class="num-cell">${bothSubmitted ? (s.p2Right + `/` + s.p2Total + ` ý`) : `--`}</td>
+            <td class="num-cell">${bothSubmitted ? (s.pct + `%`) : `--`}</td>
+            <td><span class="chip" data-status="${chipStatus === `ok` ? `` : chipStatus}">${chipLabel}</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      let adviceHtml = ``;
+      if (bothSubmitted) {
+        if (weakTopics.length === 0) {
+          adviceHtml = `
+            <div class="callout ok">
+              <strong>Nhận xét &amp; Lời khuyên:</strong> Em đạt tỉ lệ trên 70% ở cả 5 chủ đề kiến thức! Hãy rà soát lại các câu tự luận ở Phần III (đặc biệt các bước Data Validation ở Câu 2, Câu 5 và phần mềm mô phỏng ở Câu 4) để tự tin đạt kết quả cao nhất.
+            </div>
+          `;
+        } else {
+          const weakNames = weakTopics.map(function(w) { return w.topic.code + ` (` + w.topic.name + `: ` + w.pct + `%)`; }).join(`; `);
+          adviceHtml = `
+            <div class="callout warn">
+              <strong>Chủ đề cần ưu tiên ôn lại:</strong> ${weakNames}.<br>
+              <strong>Lời khuyên:</strong> Em hãy bấm vào từng chủ đề bên trên để xem lại đáp án đã chọn, đọc kỹ căn cứ đề cương và làm lại các câu còn sai.
+            </div>
+          `;
+        }
+      }
+
+      container.innerHTML = `
+        <h2 class="section-heading">Kết quả kiểm tra &amp; Phân tích theo chủ đề</h2>
+        <p class="section-sub">
+          Kết quả được tính theo số câu/ý đúng thực tế và tỉ lệ hoàn thành (không tự quy đổi thang điểm khi đề cương không quy định).
+        </p>
+
+        <div id="results-timeout-note" class="callout alert hidden" style="margin-bottom:var(--space-md);">
+          Đã hết thời gian làm bài! Hệ thống đã tự động nộp và chấm điểm bài làm của em.
+        </div>
+
+        ${bannerHtml}
+
+        <div class="summary-strip" style="margin-bottom:var(--space-lg);">
+          <div class="status-card" data-status="${appState.p1Submitted ? (p1Pct >= 70 ? `ok` : `warn`) : `info`}">
+            <span class="status-label">Phần I · Nhiều lựa chọn</span>
+            <span class="status-value">${appState.p1Submitted ? (p1Ok + `/30`) : (p1Ans + `/30 đã chọn`)}</span>
+            <span class="status-caption">${appState.p1Submitted ? (`Đúng ` + p1Pct + `% · Chưa làm: ` + (30 - p1Ans)) : `Chưa nộp Phần I`}</span>
+          </div>
+          <div class="status-card" data-status="${appState.p2Submitted ? (p2Pct >= 70 ? `ok` : `warn`) : `info`}">
+            <span class="status-label">Phần II · Đúng / Sai</span>
+            <span class="status-value">${appState.p2Submitted ? (p2OkItems + `/48 ý`) : (p2AnsItems + `/48 ý đã chọn`)}</span>
+            <span class="status-caption">${appState.p2Submitted ? (p2OkQ + `/12 câu đạt 4/4 ý (` + p2Pct + `%)`) : `Chưa nộp Phần II`}</span>
+          </div>
+          <div class="status-card" data-status="${p3SavedCount === 6 ? `ok` : `info`}">
+            <span class="status-label">Phần III · Tự luận</span>
+            <span class="status-value">${p3SavedCount} / 6 câu</span>
+            <span class="status-caption">Đã tự đối chiếu gợi ý: ${p3CheckedCount}/6 câu</span>
+          </div>
+          <div class="status-card" data-status="${bothSubmitted ? `ok` : `info`}">
+            <span class="status-label">Tổng trắc nghiệm</span>
+            <span class="status-value">${bothSubmitted ? (totalObjPct + `%`) : `--`}</span>
+            <span class="status-caption">${bothSubmitted ? (totalObjOk + `/` + totalObjMax + ` câu &amp; ý đúng`) : `Nộp bài để tính tổng`}</span>
+          </div>
+        </div>
+
+        <h3 style="margin:var(--space-lg) 0 var(--space-sm) 0;">Thống kê kết quả theo 5 chủ đề</h3>
+        <div style="overflow-x:auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Chủ đề kiến thức</th>
+                <th>Phần I</th>
+                <th>Phần II</th>
+                <th>Tỉ lệ đúng</th>
+                <th>Đánh giá</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+
+        ${adviceHtml}
+
+        <div style="display:flex;flex-wrap:wrap;gap:var(--space-sm);margin-top:var(--space-lg);">
+          <button type="button" class="btn btn-secondary" onclick="switchView('part1')">Xem lại chi tiết Phần I</button>
+          <button type="button" class="btn btn-secondary" onclick="switchView('part2')">Xem lại chi tiết Phần II</button>
+          <button type="button" class="btn btn-ghost" onclick="switchView('part3')">Xem lại Phần III Tự luận</button>
+          <button type="button" class="btn btn-danger-outline" onclick="resetAllProgress(this)">Làm lại toàn bộ bài ôn</button>
+        </div>
+      `;
+
+      refreshIcons();
+    }
+
+    // =========================================================================
+    // 10. XUẤT FILE KẾT QUẢ & LÀM LẠI (TWO-STEP INLINE CONFIRMATION)
+    // =========================================================================
+    function exportSummary() {
+      const p1Ok = countPart1Correct();
+      const p2OkItems = countPart2ItemsCorrect();
+      const p3Saved = countPart3Done();
+      const lines = [
+        `BÁO CÁO KẾT QUẢ ÔN TẬP TIN HỌC 9 — HỌC KÌ I`,
+        `============================================`,
+        `Phần I (Trắc nghiệm nhiều lựa chọn): ` + (appState.p1Submitted ? (p1Ok + `/30 câu đúng`) : (countPart1Answered() + `/30 câu đã chọn (chưa nộp)`)),
+        `Phần II (Trắc nghiệm Đúng/Sai): ` + (appState.p2Submitted ? (p2OkItems + `/48 ý đúng`) : (countPart2ItemsAnswered() + `/48 ý đã chọn (chưa nộp)`)),
+        `Phần III (Tự luận): ` + p3Saved + `/6 câu đã lưu bài làm`,
+        ``,
+        `Ghi chú: Nội dung dựa theo Đề cương Tin học 9 Kết nối tri thức (Bài 1–Bài 9).`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ket-qua-on-tap-tin-hoc-9.txt`
+        });
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-danger-outline`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `Bấm lần nữa để xác nhận xóa`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-danger-outline`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> Làm lại từ đầu`;
+            refreshIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      if (countdownIntervalId) {
+        clearInterval(countdownIntervalId);
+        countdownIntervalId = null;
+      }
+      if (autoAdvanceTimerId) {
+        clearTimeout(autoAdvanceTimerId);
+        autoAdvanceTimerId = null;
+      }
+      appState = cloneState(DEFAULT_STATE);
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.classList.remove(`btn-danger-armed`);
+        btn.classList.add(`btn-danger-outline`);
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> Làm lại từ đầu`;
+      }
+      renderTimerDisplay();
+      renderSummaryStrip();
+      switchView(`home`);
+      persistState();
+    }
+
+    // =========================================================================
+    // 11. KHỞI TẠO ỨNG DỤNG
+    // =========================================================================
+    function renderCurrentView() {
+      renderSummaryStrip();
+      if (appState.activeView === `home`) renderHome();
+      else if (appState.activeView === `part1`) renderPart1();
+      else if (appState.activeView === `part2`) renderPart2();
+      else if (appState.activeView === `part3`) renderPart3();
+      else if (appState.activeView === `results`) renderResults();
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneState(DEFAULT_STATE), saved);
+          }
+        }
+      } catch (err) {
+        appState = cloneState(DEFAULT_STATE);
+      }
+
+      if (appState.timerRunning && appState.timerDuration > 0 && appState.timerRemaining > 0) {
+        startCountdownTick();
+      } else {
+        appState.timerRunning = false;
+      }
+
+      renderTimerDisplay();
+      switchView(appState.activeView || `home`);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
